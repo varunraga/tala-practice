@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F5DDA6">
 <link rel="icon" href="data:,">
 <title>Tala practice</title>
-<!-- Build: 2026-12-28b -->
+<!-- Build: 2026-12-28a -->
 <style>
 :root{--bg:#FBF3E0;--ink:#3A2A1A;--mut:#7a6650;--line:#e4d3ae;--acc:#C8780A;--accd:#9A5B05;--on:#F2A900;--card:#fff;--hand-bg:#F5DDA6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -54,6 +54,32 @@ input[type=range]{flex:1;accent-color:#C8780A;height:28px;min-width:0}
 select{height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;font:600 .95rem inherit;font-family:inherit;color:var(--ink);padding:0 8px}
 .err{text-align:center;padding:40px 14px}
 .foot{text-align:center;color:var(--mut);font-size:.72rem;margin-top:4px}
+
+#fs{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column;align-items:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));gap:8px}
+#fs.open{display:flex}
+#fs .top{width:100%;display:flex;align-items:center;justify-content:center;position:relative;min-height:44px}
+#fs .top h2{margin:0;font-size:1.25rem;text-align:center;padding:0 52px}
+#fsClose{position:absolute;right:0;top:0;appearance:none;border:1px solid var(--line);background:#fff;border-radius:12px;height:44px;padding:0 14px;font:600 .9rem inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+#fsAngas{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#fsAngas span{border:2px solid var(--line);background:#fff;border-radius:10px;padding:3px 10px;font-size:.95rem;white-space:nowrap}
+#fsAngas span.cur{border-color:var(--on);background:#FFF4D1;font-weight:700}
+#fsHandHost{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+#fsHandHost .hand-med{width:min(calc(100vw - 24px),calc(100dvh - 250px),720px);margin:0}
+#fsGesture{font-size:1.3rem;font-weight:700;min-height:1.5em;text-align:center}
+#fs .ctl{display:flex;gap:10px;width:100%;max-width:360px}
+#fs .ctl button{flex:1;appearance:none;border:1px solid var(--line);background:#fff;border-radius:12px;height:46px;font:700 .95rem inherit;font-family:inherit;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+#fs .ctl button svg{width:16px;height:16px}
+.hand-med{cursor:pointer}
+#fs .hand-med{cursor:default}
+@media (orientation:landscape) and (max-height:560px){
+#fs.open{display:grid;grid-template-columns:1fr 290px;grid-template-rows:auto auto 1fr auto auto;column-gap:12px;align-items:center;justify-items:center}
+#fsHandHost{grid-column:1;grid-row:1/-1}
+#fsHandHost .hand-med{width:min(calc(100dvh - 24px),calc(100vw - 330px))}
+#fs .top,#fsAngas,#fsGesture,#fs .ctl{grid-column:2}
+#fs .top h2{padding:0}
+#fsClose{position:static;margin-left:8px}
+#fs .top{justify-content:space-between}
+}
 [hidden]{display:none!important}
 </style></head>
 <body><div class="wrap" id="app">
@@ -61,7 +87,7 @@ select{height:40px;border:1px solid var(--line);border-radius:10px;background:#f
 <div id="player" hidden>
 <header><h1 id="tName"></h1><div class="sub" id="tSub"></div></header>
 <div class="strip" id="strip" style="margin-top:10px"></div>
-<div style="margin-top:10px"><div class="hand-med" aria-hidden="true"><div class="hand-canvas" id="talaHandCanvas"></div><div id="countNum" hidden></div></div></div>
+<div id="handSlot" style="margin-top:10px"><div class="hand-med" id="handMed" role="button" tabindex="0" aria-label="Show the hand full screen" aria-hidden="true"><div class="hand-canvas" id="talaHandCanvas"></div><div id="countNum" hidden></div></div></div>
 <div class="label" id="beatLabel">Tap Play to begin</div>
 <button id="play" type="button"></button>
 <div class="card" style="margin-top:10px">
@@ -75,9 +101,13 @@ select{height:40px;border:1px solid var(--line);border-radius:10px;background:#f
   <div class="sub" id="tpMsg" hidden style="margin-top:6px"></div>
   <div class="pills" style="margin-top:10px"><button class="pill" id="ciBtn" type="button" aria-pressed="true">Count-in</button><button class="pill" id="wlBtn" type="button" aria-pressed="true">Keep screen on</button></div>
 </div>
+<div class="foot" id="handHint" style="margin-top:-4px">Tap the hand to see it full screen</div>
 <div class="foot">Shared by Varun &middot; &copy; Varun. Not for reuse without permission.</div>
 </div>
 </div>
+<div id="fs" role="dialog" aria-label="Full screen hand"><div class="top"><h2 id="fsName"></h2><button id="fsClose" type="button">Close</button></div>
+<div id="fsAngas"></div><div id="fsHandHost"></div><div id="fsGesture"></div>
+<div class="ctl"><button id="fsPlay" type="button"></button><button id="fsStop" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="2.5" fill="currentColor"/></svg><span>Stop</span></button></div></div>
 <script>
 /* ===== Tala practice page: one player, no editing. Beat logic, hand pictures and click sounds are the same code as the Svara Raga Laya app. ===== */
 const DUMMY_HOLD = {};
@@ -930,11 +960,13 @@ function showBeat(beat, idx){
   strip.boxes.forEach((b,i)=>b.classList.toggle('cur', i===beat.beatNo));
   strip.angas.forEach((a,i)=>a.classList.toggle('cur', i===beat.angaIdx));
   $('#beatLabel').textContent = 'Beat '+(beat.beatNo+1)+' of '+total+' \u00b7 '+(TALA_GESTURE_WORD[beat.gesture]||beat.gesture);
+  fsShow(beat);
   talaShownIdx = idx;
 }
 function clearBeat(text){
   strip.boxes.forEach(b=>b.classList.remove('cur')); strip.angas.forEach(a=>a.classList.remove('cur'));
   $('#beatLabel').textContent = text;
+  fsShow(null);
 }
 function talaScheduler(){
   const beats = talaCurrentBeats(); if(!beats.length) return;
@@ -970,6 +1002,7 @@ function syncPlayBtn(){
   $('#play').innerHTML = run ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="4.6" height="15" rx="1.4" fill="currentColor"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1.4" fill="currentColor"/></svg><span>Pause</span>'
     : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.8v14.4a1 1 0 0 0 1.52.85l11.5-7.2a1 1 0 0 0 0-1.7L9.02 3.95A1 1 0 0 0 7.5 4.8z" fill="currentColor"/></svg><span>Play</span>';
   $('#play').setAttribute('aria-label', run ? 'Pause' : 'Play');
+  $('#fsPlay').innerHTML = run ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="4.6" height="15" rx="1.4" fill="currentColor"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1.4" fill="currentColor"/></svg><span>Pause</span>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.8v14.4a1 1 0 0 0 1.52.85l11.5-7.2a1 1 0 0 0 0-1.7L9.02 3.95A1 1 0 0 0 7.5 4.8z" fill="currentColor"/></svg><span>Play</span>';
 }
 function talaPlay(){
   if(!talaCtx) talaCtx = getSharedAudioCtx();
@@ -1005,6 +1038,37 @@ document.addEventListener('visibilitychange', ()=>{
 });
 ['pointerdown','touchend'].forEach(ev=>document.addEventListener(ev, ()=>{ if(talaPlaying && !talaPaused && talaCtx && talaCtx.state!=='running') talaCtx.resume().catch(()=>{}); }, {capture:true, passive:true}));
 
+
+/* ---- full-screen hand: only the name, the angas, the hand and its gesture ---- */
+let fsAngaEls = [], fsIsOpen = false;
+const ANGA_WORD = {laghu:'Laghu', dhruta:'Dhrutam', anudhruta:'Anudhrutam'};
+function fsBuild(name){
+  $('#fsName').textContent = name;
+  const host = $('#fsAngas'); host.innerHTML = ''; fsAngaEls = [];
+  if(talaType==='chapu'){ const s = document.createElement('span'); s.textContent = talaNameForState({type:'chapu', chapuPreset:talaChapuPreset}); host.appendChild(s); fsAngaEls[0] = s; return; }
+  talaAngas.forEach((a,i)=>{ const s = document.createElement('span'); s.textContent = TALA_ANGA_SYMBOL[a.type]+' '+ANGA_WORD[a.type]; host.appendChild(s); fsAngaEls[i] = s; });
+}
+function fsShow(beat){
+  fsAngaEls.forEach((e,i)=>e.classList.toggle('cur', !!beat && (talaType==='chapu' || i===beat.angaIdx)));
+  $('#fsGesture').textContent = beat ? (TALA_GESTURE_WORD[beat.gesture]||beat.gesture) : '';
+}
+function fsOpen(){
+  if(fsIsOpen) return; fsIsOpen = true;
+  $('#fsHandHost').appendChild($('#handMed')); $('#fs').classList.add('open');
+  try{ history.pushState({fs:1}, ''); }catch(e){}
+}
+function fsClose(fromPop){
+  if(!fsIsOpen) return; fsIsOpen = false;
+  $('#handSlot').appendChild($('#handMed')); $('#fs').classList.remove('open');
+  if(!fromPop && history.state && history.state.fs){ try{ history.back(); }catch(e){} }
+}
+window.addEventListener('popstate', ()=>{ if(fsIsOpen) fsClose(true); });
+// Stop: silences everything, goes back to the first beat and to the normal page
+function talaStop(){
+  if(talaPlaying && !talaPaused) talaPause();
+  talaPlaying = false; talaPaused = false; talaBeatIdx = 0; talaShownIdx = 0; talaCountInDue = true;
+  talaHandReset(); clearBeat('Tap Play to begin'); syncPlayBtn(); tpSync(); fsClose();
+}
 /* ---- the screen ---- */
 function buildStrip(beats){
   const host = $('#strip'); host.innerHTML = ''; strip = {boxes:[], angas:[], beats};
@@ -1043,7 +1107,7 @@ function init(){
   $('#tName').textContent = p.name;
   const nm = talaNameForState(p), sym = p.type==='chapu' ? '' : talaAngaSymbolString(p.angas.map(a=>a.type));
   $('#tSub').textContent = [nm!==p.name ? nm : '', sym, 'shared by Varun'].filter(Boolean).join(' \u00b7 ');
-  buildStrip(talaCurrentBeats());
+  buildStrip(talaCurrentBeats()); fsBuild(p.name);
   setBpm(p.bpm);
   // hand
   talaHandBuild($('#talaHandCanvas')); talaHandEnsure(talaCurrentBeats());
@@ -1081,6 +1145,10 @@ function init(){
   // switches
   $('#ciBtn').addEventListener('click', ()=>{ countIn = !countIn; $('#ciBtn').setAttribute('aria-pressed', countIn ? 'true' : 'false'); });
   $('#wlBtn').addEventListener('click', ()=>{ const on = $('#wlBtn').getAttribute('aria-pressed')!=='true'; $('#wlBtn').setAttribute('aria-pressed', on ? 'true' : 'false'); if(talaPlaying && !talaPaused){ wakeWanted = on; if(on) wakeRequest(); else wakeRelease(); } });
+  // full screen
+  $('#handMed').addEventListener('click', fsOpen); $('#handMed').addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); fsOpen(); } });
+  $('#fsClose').addEventListener('click', ()=>fsClose()); $('#fsStop').addEventListener('click', talaStop);
+  $('#fsPlay').addEventListener('click', ()=>{ if(!talaPlaying || talaPaused) talaPlay(); else talaPause(); });
   // play
   syncPlayBtn();
   $('#play').addEventListener('click', ()=>{ if(!talaPlaying || talaPaused) talaPlay(); else talaPause(); });
