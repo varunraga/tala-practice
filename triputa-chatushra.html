@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Triputa (Chatushra jaati) tala practice on a round hand picture">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Build: 2026-12-28h -->
+<!-- Build: 2026-12-29c -->
 <style>
 :root{--bg:#FBF3E0;--ink:#3A2A1A;--mut:#7a6650;--line:#e4d3ae;--acc:#C8780A;--accd:#9A5B05;--on:#F2A900;--card:#fff;--hand-bg:#F5DDA6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -72,11 +72,14 @@ select{height:40px;border:1px solid var(--line);border-radius:10px;background:#f
 #fs .top{width:100%;display:flex;align-items:center;justify-content:center;position:relative;min-height:44px}
 #fs .top h2{margin:0;font-size:1.25rem;text-align:center;padding:0 52px}
 #fsClose{position:absolute;right:0;top:0;appearance:none;border:1px solid var(--line);background:#fff;border-radius:12px;height:44px;padding:0 14px;font:600 .9rem inherit;font-family:inherit;color:var(--ink);cursor:pointer}
-#fsAngas{width:100%}
+#fsCount{order:-1;flex:none;font-size:1.5rem;font-weight:700;text-align:center;min-height:1.4em;font-variant-numeric:tabular-nums}
+#fsCount small{display:block;font-size:.8rem;font-weight:600;color:var(--mut);margin-top:1px}
 #fs .bx{min-width:34px}
 #fs .bx b{font-size:1.2rem}
-#fsHandHost{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+#fsHandHost{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 #fsHandHost .hand-med{width:min(calc(100vw - 24px),calc(100dvh - 250px),720px);margin:0}
+#fsHandHost{container-type:size}
+#fsHandHost .hand-med{width:min(100cqw,calc(100cqh - 52px),720px);flex:none}   /* the hand takes exactly the room that is left, whatever the rows of beats above it */
 #fsTp{width:100%;max-width:360px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px;display:flex;align-items:center;gap:10px}
 #fsTp .mid{flex:1;min-width:0}
 #fsTp .tl{font-size:.8rem;font-weight:600;color:var(--mut);text-align:center;margin-bottom:2px}
@@ -90,11 +93,19 @@ select{height:40px;border:1px solid var(--line);border-radius:10px;background:#f
 .hand-med{cursor:pointer}
 #fs .hand-med{cursor:default}
 @media (orientation:landscape) and (max-height:560px){
-#fs.open{display:grid;grid-template-columns:1fr 290px;grid-template-rows:auto auto 1fr auto auto;column-gap:12px;align-items:center;justify-items:center}
+#fs.open{display:grid;grid-template-columns:1fr 330px;grid-template-rows:auto auto 1fr auto auto;column-gap:12px;align-items:center;justify-items:center}
 #fsHandHost{grid-column:1;grid-row:1/-1}
-#fsHandHost .hand-med{width:min(calc(100dvh - 24px),calc(100vw - 330px))}
-#fs .top,#fsAngas,#fsTp,#fs .ctl{grid-column:2}
+#fsHandHost .hand-med{width:min(calc(100dvh - 76px),calc(100vw - 370px))}
+#fsHandHost{container-type:normal}
+#fs .top,#fsTp,#fs .ctl{grid-column:2}
 #fs .top h2{padding:0}
+#fs{row-gap:5px}
+#fsTp{padding:4px 10px}
+#fsTpBtn{width:36px;height:36px}
+#fsTp .tl{display:none}
+#fs .ctl button{height:38px}
+#fs .top{min-height:36px}
+#fsClose{height:36px}
 #fsClose{position:static;margin-left:8px}
 #fs .top{justify-content:space-between}
 }
@@ -124,7 +135,7 @@ select{height:40px;border:1px solid var(--line);border-radius:10px;background:#f
 </div>
 </div>
 <div id="fs" role="dialog" aria-label="Full screen hand"><div class="top"><h2 id="fsName"></h2><button id="fsClose" type="button">Close</button></div>
-<div id="fsAngas"></div><div id="fsHandHost"></div><div id="fsTp"><button id="fsTpBtn" type="button" aria-label="Play the tanpura"></button><div class="mid"><div class="tl" id="fsTpLbl">Tanpura</div><input type="range" id="fsTpVol" min="0" max="100" step="1" value="30" aria-label="Tanpura volume"></div><span class="pc" id="fsTpPc">30%</span></div>
+<div id="fsHandHost"><div id="fsCount" aria-live="off"></div></div><div id="fsTp"><button id="fsTpBtn" type="button" aria-label="Play the tanpura"></button><div class="mid"><div class="tl" id="fsTpLbl">Tanpura</div><input type="range" id="fsTpVol" min="0" max="100" step="1" value="30" aria-label="Tanpura volume"></div><span class="pc" id="fsTpPc">30%</span></div>
 <div class="ctl"><button id="fsPlay" type="button"></button><button id="fsStop" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="2.5" fill="currentColor"/></svg><span>Stop</span></button></div></div>
 <script>
 window.TALA_PRESET={"name": "Triputa (Chatushra jaati)", "type": "suladi", "chapuPreset": "khanda", "jaati": "chatushra", "kalai": 1, "nadai": "normal", "dwiNadai": false, "mukhi": "off", "angas": [{"type": "laghu", "kalai": 1, "nadai": "normal"}, {"type": "dhruta", "kalai": 1, "nadai": "normal"}, {"type": "dhruta", "kalai": 1, "nadai": "normal"}]};
@@ -1111,16 +1122,17 @@ let fsAngaEls = [], fsIsOpen = false;
 const ANGA_WORD = {laghu:'Laghu', dhruta:'Dhrutam', anudhruta:'Anudhrutam'};
 function fsBuild(name){ $('#fsName').textContent = name; }
 function fsShow(beat){
-  fsAngaEls.forEach((e,i)=>e.classList.toggle('cur', !!beat && (talaType==='chapu' || i===beat.angaIdx)));
+  const total = talaBeatCount(strip.beats);
+  $('#fsCount').innerHTML = beat ? (beat.beatNo+1)+' of '+total+' beats' : total+' beats';
 }
 function fsOpen(){
   if(fsIsOpen) return; fsIsOpen = true;
-  $('#fsHandHost').appendChild($('#handMed')); $('#fsAngas').appendChild($('#strip')); $('#fs').classList.add('open');
+  $('#fsHandHost').appendChild($('#handMed')); $('#fs').classList.add('open'); if(!talaPlaying) fsShow(null);
   try{ history.pushState({fs:1}, ''); }catch(e){}
 }
 function fsClose(fromPop){
   if(!fsIsOpen) return; fsIsOpen = false;
-  $('#handSlot').appendChild($('#handMed')); $('#stripSlot').appendChild($('#strip')); $('#fs').classList.remove('open');
+  $('#handSlot').appendChild($('#handMed')); $('#fs').classList.remove('open');
   if(!fromPop && history.state && history.state.fs){ try{ history.back(); }catch(e){} }
 }
 window.addEventListener('popstate', ()=>{ if(fsIsOpen) fsClose(true); });
@@ -1187,6 +1199,7 @@ function init(){
   sel.addEventListener('change', ()=>{ tpSa = sel.value; tpLoad(tpSa, tpTu); tpSync(); });
   $$('#tpTuneSeg button').forEach(b=>b.addEventListener('click', ()=>{ tpTu = b.dataset.t; seg('#tpTuneSeg','t',tpTu); tpLoad(tpSa, tpTu); tpSync(); }));
   if(tpOn) tpLoad(tpSa, tpTu);
+  fsTpSync();
   $('#tpVol').addEventListener('input', ()=>{ tpApplyVol(false); fsTpSync(); });
   $('#fsTpVol').addEventListener('input', ()=>{ $('#tpVol').value = $('#fsTpVol').value; tpApplyVol(false); fsTpSync(); });
   $('#fsTpBtn').addEventListener('click', ()=>{
