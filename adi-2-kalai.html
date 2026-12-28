@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Adi (2 kalai) tala practice on a round hand picture">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Build: 2026-12-28g -->
+<!-- Build: 2026-12-28h -->
 <style>
 :root{--bg:#FBF3E0;--ink:#3A2A1A;--mut:#7a6650;--line:#e4d3ae;--acc:#C8780A;--accd:#9A5B05;--on:#F2A900;--card:#fff;--hand-bg:#F5DDA6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -77,7 +77,13 @@ select{height:40px;border:1px solid var(--line);border-radius:10px;background:#f
 #fs .bx b{font-size:1.2rem}
 #fsHandHost{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
 #fsHandHost .hand-med{width:min(calc(100vw - 24px),calc(100dvh - 250px),720px);margin:0}
-#fsGesture{font-size:1.3rem;font-weight:700;min-height:1.5em;text-align:center}
+#fsTp{width:100%;max-width:360px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px;display:flex;align-items:center;gap:10px}
+#fsTp .mid{flex:1;min-width:0}
+#fsTp .tl{font-size:.8rem;font-weight:600;color:var(--mut);text-align:center;margin-bottom:2px}
+#fsTp input[type=range]{width:100%;margin:0}
+#fsTp .pc{font-size:.9rem;font-weight:600;color:var(--mut);min-width:2.6em;text-align:right}
+#fsTpBtn{flex:none;appearance:none;border:0;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#fsTpBtn svg{width:18px;height:18px}
 #fs .ctl{display:flex;gap:10px;width:100%;max-width:360px}
 #fs .ctl button{flex:1;appearance:none;border:1px solid var(--line);background:#fff;border-radius:12px;height:46px;font:700 .95rem inherit;font-family:inherit;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
 #fs .ctl button svg{width:16px;height:16px}
@@ -87,7 +93,7 @@ select{height:40px;border:1px solid var(--line);border-radius:10px;background:#f
 #fs.open{display:grid;grid-template-columns:1fr 290px;grid-template-rows:auto auto 1fr auto auto;column-gap:12px;align-items:center;justify-items:center}
 #fsHandHost{grid-column:1;grid-row:1/-1}
 #fsHandHost .hand-med{width:min(calc(100dvh - 24px),calc(100vw - 330px))}
-#fs .top,#fsAngas,#fsGesture,#fs .ctl{grid-column:2}
+#fs .top,#fsAngas,#fsTp,#fs .ctl{grid-column:2}
 #fs .top h2{padding:0}
 #fsClose{position:static;margin-left:8px}
 #fs .top{justify-content:space-between}
@@ -101,6 +107,7 @@ select{height:40px;border:1px solid var(--line);border-radius:10px;background:#f
 <div id="stripSlot" style="margin-top:10px"><div class="strip" id="strip"></div></div>
 <div id="handSlot" style="margin-top:10px"><div class="hand-med" id="handMed" role="button" tabindex="0" aria-label="Show the hand full screen" aria-hidden="true"><div class="hand-canvas" id="talaHandCanvas"></div><div id="countNum" hidden></div></div></div>
 <div class="label" id="beatLabel">Tap Play to begin</div>
+<div class="foot" id="handHint" style="margin-top:-2px">Tap the hand to see it full screen</div>
 <button id="play" type="button"></button>
 <div class="card" style="margin-top:10px">
   <div class="row"><span class="lbl">Tempo</span><button class="sbtn" id="bpmMinus" aria-label="Slower">&minus;</button><input type="range" id="talaTempo" min="30" max="400" step="1" value="80" aria-label="Tempo"><button class="sbtn" id="bpmPlus" aria-label="Faster">+</button></div>
@@ -109,16 +116,15 @@ select{height:40px;border:1px solid var(--line);border-radius:10px;background:#f
 <div class="card" style="margin-top:10px">
   <div class="row"><span class="lbl">Sound</span><div class="seg" id="soundSeg"><button type="button" data-s="classic">Classic</button><button type="button" data-s="manjira">Manjira</button></div></div>
   <div class="row"><span class="lbl">Tanpura</span><button class="pill" id="tpBtn" type="button" aria-pressed="false">On</button><select id="tpSa" aria-label="Sa"></select><div class="seg" id="tpTuneSeg"><button type="button" data-t="pa">Pa</button><button type="button" data-t="ma">Ma</button></div></div>
-  <div class="row"><span class="lbl">Tanpura volume</span><input type="range" id="tpVol" min="0" max="100" step="1" value="70" aria-label="Tanpura volume"></div>
+  <div class="row"><span class="lbl">Tanpura volume</span><input type="range" id="tpVol" min="0" max="100" step="1" value="30" aria-label="Tanpura volume"></div>
   <div class="sub" id="tpMsg" hidden style="margin-top:6px"></div>
   <div class="pills" style="margin-top:10px"><button class="pill" id="ciBtn" type="button" aria-pressed="true">Count-in</button><button class="pill" id="wlBtn" type="button" aria-pressed="true">Keep screen on</button></div>
 </div>
-<div class="foot" id="handHint" style="margin-top:-4px">Tap the hand to see it full screen</div>
 <div class="foot">Shared by Varun &middot; &copy; Varun. Not for reuse without permission.</div>
 </div>
 </div>
 <div id="fs" role="dialog" aria-label="Full screen hand"><div class="top"><h2 id="fsName"></h2><button id="fsClose" type="button">Close</button></div>
-<div id="fsAngas"></div><div id="fsHandHost"></div><div id="fsGesture"></div>
+<div id="fsAngas"></div><div id="fsHandHost"></div><div id="fsTp"><button id="fsTpBtn" type="button" aria-label="Play the tanpura"></button><div class="mid"><div class="tl" id="fsTpLbl">Tanpura</div><input type="range" id="fsTpVol" min="0" max="100" step="1" value="30" aria-label="Tanpura volume"></div><span class="pc" id="fsTpPc">30%</span></div>
 <div class="ctl"><button id="fsPlay" type="button"></button><button id="fsStop" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="2.5" fill="currentColor"/></svg><span>Stop</span></button></div></div>
 <script>
 window.TALA_PRESET={"name": "Adi (2 kalai)", "type": "suladi", "chapuPreset": "khanda", "jaati": "chatushra", "kalai": 2, "nadai": "normal", "dwiNadai": false, "mukhi": "off", "angas": [{"type": "laghu", "kalai": 2, "nadai": "normal"}, {"type": "dhruta", "kalai": 2, "nadai": "normal"}, {"type": "dhruta", "kalai": 2, "nadai": "normal"}]};
@@ -914,7 +920,7 @@ function wakeRelease(){ if(wakeLock){ wakeLock.release().catch(()=>{}); wakeLock
 
 /* ---- tanpura: the studio recordings, each cut at its loop point and repeated by the audio hardware itself ---- */
 const TP_LOOP_VER = 1, TP_STUDIO_LEVEL = 1.26, TP_VOL = 0.7;
-let tpManifest = null, tpBus = null, tpVoice = null, tpBufs = {}, tpLoading = {}, tpOn = false, tpSa = 'C', tpTu = 'pa', tpGen = 0;
+let tpManifest = null, tpBus = null, tpVoice = null, tpBufs = {}, tpLoading = {}, tpOn = false, tpSolo = false, tpHold = false, tpSa = 'C', tpTu = 'pa', tpGen = 0;
 function tpLoopInfoValid(info, raw){ return !!(info && info.v===TP_LOOP_VER && info.l>1 && info.x>0 && (info.s+info.l+info.x) <= raw.duration+0.02); }
 // the end of the loop is blended (equal power) with the stretch that follows it, so the repeat flows exactly as the recording itself carried on
 function tpBuildStudioLoop(ctx, raw, info){
@@ -940,6 +946,17 @@ function tpEqCurve(from, to){
 function tpApplyVol(instant){
   if(!tpBus) return; const v = (+$('#tpVol').value)/100, val = v*v*TP_STUDIO_LEVEL, now = talaCtx.currentTime;   // squared, like the app: even to the ear
   tpBus.gain.cancelScheduledValues(now); if(instant) tpBus.gain.setValueAtTime(val, now); else { tpBus.gain.setValueAtTime(tpBus.gain.value, now); tpBus.gain.setTargetAtTime(val, now, 0.04); }
+}
+// the tanpura card in full screen: play or pause the tanpura by itself, and its volume
+const TP_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.8v14.4a1 1 0 0 0 1.52.85l11.5-7.2a1 1 0 0 0 0-1.7L9.02 3.95A1 1 0 0 0 7.5 4.8z" fill="currentColor"/></svg>',
+  TP_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="4.6" height="15" rx="1.4" fill="currentColor"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1.4" fill="currentColor"/></svg>';
+function fsTpSync(){
+  const b = $('#fsTpBtn'); if(!b) return;
+  const on = tpOn && (tpSolo || (talaPlaying && !talaPaused && !tpHold) || (tpHold && talaPlaying && !talaPaused));
+  b.innerHTML = on ? TP_PAUSE : TP_PLAY; b.setAttribute('aria-label', on ? 'Pause the tanpura' : 'Play the tanpura');
+  $('#fsTpLbl').textContent = 'Tanpura \u00b7 Sa '+(SA_LABEL[tpSa]||tpSa)+' \u00b7 '+(tpTu==='ma' ? 'Ma' : 'Pa');
+  const v = $('#tpVol').value; $('#fsTpVol').value = v; $('#fsTpPc').textContent = v+'%';
+  $('#tpBtn').setAttribute('aria-pressed', tpOn ? 'true' : 'false');
 }
 function tpMsg(t){ const m = $('#tpMsg'); m.textContent = t||''; m.hidden = !t; }
 function tpGraph(){
@@ -978,7 +995,8 @@ function tpFadeOut(v, sec){
 // makes what is playing match what is wanted: on while the tala runs and the tanpura is on, the chosen Sa and Pa / Ma
 async function tpSync(){
   const gen = ++tpGen;
-  const want = tpOn && talaPlaying && !talaPaused;
+  const want = tpOn && (tpSolo || (talaPlaying && !talaPaused && !tpHold));
+  fsTpSync();
   const key = tpSa+'_'+tpTu;
   if(!want){ if(tpVoice){ const v = tpVoice; tpVoice = null; tpFadeOut(v, 0.4); } return; }
   if(tpVoice && tpVoice.key===key) return;
@@ -1061,7 +1079,9 @@ function talaPlay(){
   talaPaused = false;
   if(talaTickSound==='manjira') talaEnsureManjiraLoaded(true);
   talaNextBeatTime = talaCtx.currentTime + 0.05;
-  if(countIn && talaCountInDue){ talaCountInDue = false; talaCountInRoll(); }
+  tpHold = false;
+  if(countIn && talaCountInDue){ talaCountInDue = false; talaCountInRoll(); tpHold = true; const run = talaRunId;   // the tanpura comes in when the count-in is over
+    setTimeout(()=>{ if(run===talaRunId){ tpHold = false; tpSync(); } }, Math.max(0,(talaNextBeatTime-talaCtx.currentTime)*1000)); }
   talaScheduler();
   talaSchedTimer = setInterval(talaScheduler, TALA_SCHED_CHECK_MS);
   talaStartKeepalive();
@@ -1069,7 +1089,7 @@ function talaPlay(){
   syncPlayBtn(); tpSync();
 }
 function talaPause(){
-  if(!talaPlaying || talaPaused) return; talaPaused = true;
+  if(!talaPlaying || talaPaused) return; talaPaused = true; tpHold = false;
   try{ talaVoicesCancel(); }catch(e){}
   if(talaSchedTimer){ clearInterval(talaSchedTimer); talaSchedTimer = null; }
   talaRunId++;
@@ -1092,7 +1112,6 @@ const ANGA_WORD = {laghu:'Laghu', dhruta:'Dhrutam', anudhruta:'Anudhrutam'};
 function fsBuild(name){ $('#fsName').textContent = name; }
 function fsShow(beat){
   fsAngaEls.forEach((e,i)=>e.classList.toggle('cur', !!beat && (talaType==='chapu' || i===beat.angaIdx)));
-  $('#fsGesture').textContent = beat ? (TALA_GESTURE_WORD[beat.gesture]||beat.gesture) : '';
 }
 function fsOpen(){
   if(fsIsOpen) return; fsIsOpen = true;
@@ -1108,7 +1127,7 @@ window.addEventListener('popstate', ()=>{ if(fsIsOpen) fsClose(true); });
 // Stop: silences everything, goes back to the first beat and to the normal page
 function talaStop(){
   if(talaPlaying && !talaPaused) talaPause();
-  talaPlaying = false; talaPaused = false; talaBeatIdx = 0; talaShownIdx = 0; talaCountInDue = true;
+  talaPlaying = false; talaPaused = false; talaBeatIdx = 0; talaShownIdx = 0; talaCountInDue = true; tpSolo = false; tpHold = false;
   talaHandReset(); clearBeat('Tap Play to begin'); syncPlayBtn(); tpSync(); fsClose();
 }
 /* ---- the screen ---- */
@@ -1164,11 +1183,20 @@ function init(){
   const sel = $('#tpSa'); SA_LIST.forEach(s=>{ const o = document.createElement('option'); o.value = s; o.textContent = 'Sa '+(SA_LABEL[s]||s); sel.appendChild(o); });
   tpOn = p.tp; tpSa = p.sa; tpTu = p.tu; sel.value = tpSa; seg('#tpTuneSeg','t',tpTu);
   $('#tpBtn').setAttribute('aria-pressed', tpOn ? 'true' : 'false');
-  $('#tpBtn').addEventListener('click', ()=>{ tpOn = !tpOn; $('#tpBtn').setAttribute('aria-pressed', tpOn ? 'true' : 'false'); if(tpOn) tpLoad(tpSa, tpTu); tpSync(); });
+  $('#tpBtn').addEventListener('click', ()=>{ tpOn = !tpOn; $('#tpBtn').setAttribute('aria-pressed', tpOn ? 'true' : 'false'); if(tpOn) tpLoad(tpSa, tpTu); else tpSolo = false; tpSync(); });
   sel.addEventListener('change', ()=>{ tpSa = sel.value; tpLoad(tpSa, tpTu); tpSync(); });
   $$('#tpTuneSeg button').forEach(b=>b.addEventListener('click', ()=>{ tpTu = b.dataset.t; seg('#tpTuneSeg','t',tpTu); tpLoad(tpSa, tpTu); tpSync(); }));
   if(tpOn) tpLoad(tpSa, tpTu);
-  $('#tpVol').addEventListener('input', ()=>tpApplyVol(false));
+  $('#tpVol').addEventListener('input', ()=>{ tpApplyVol(false); fsTpSync(); });
+  $('#fsTpVol').addEventListener('input', ()=>{ $('#tpVol').value = $('#fsTpVol').value; tpApplyVol(false); fsTpSync(); });
+  $('#fsTpBtn').addEventListener('click', ()=>{
+    if(!talaCtx) talaCtx = getSharedAudioCtx(); if(talaCtx.state!=='running') talaCtx.resume().catch(()=>{});
+    const talaOn = talaPlaying && !talaPaused;
+    const audible = tpOn && (tpSolo || talaOn);
+    if(audible){ tpOn = false; tpSolo = false; }          // pause the tanpura
+    else { tpOn = true; tpSolo = !talaOn; tpLoad(tpSa, tpTu); }
+    tpSync();
+  });
   // tempo
   $('#talaTempo').addEventListener('input', ()=>setBpm($('#talaTempo').value));
   const nudge = d=>setBpm((+$('#talaTempo').value)+d);
