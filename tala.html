@@ -60,9 +60,9 @@ select{height:40px;border:1px solid var(--line);border-radius:10px;background:#f
 #fs .top{width:100%;display:flex;align-items:center;justify-content:center;position:relative;min-height:44px}
 #fs .top h2{margin:0;font-size:1.25rem;text-align:center;padding:0 52px}
 #fsClose{position:absolute;right:0;top:0;appearance:none;border:1px solid var(--line);background:#fff;border-radius:12px;height:44px;padding:0 14px;font:600 .9rem inherit;font-family:inherit;color:var(--ink);cursor:pointer}
-#fsAngas{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-#fsAngas span{border:2px solid var(--line);background:#fff;border-radius:10px;padding:3px 10px;font-size:.95rem;white-space:nowrap}
-#fsAngas span.cur{border-color:var(--on);background:#FFF4D1;font-weight:700}
+#fsAngas{width:100%}
+#fs .bx{min-width:34px}
+#fs .bx b{font-size:1.2rem}
 #fsHandHost{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
 #fsHandHost .hand-med{width:min(calc(100vw - 24px),calc(100dvh - 250px),720px);margin:0}
 #fsGesture{font-size:1.3rem;font-weight:700;min-height:1.5em;text-align:center}
@@ -86,7 +86,7 @@ select{height:40px;border:1px solid var(--line);border-radius:10px;background:#f
 <div class="err" id="err" hidden><h1>This link could not be opened</h1><p class="sub">Please ask your teacher to send the tala link again.</p></div>
 <div id="player" hidden>
 <header><h1 id="tName"></h1><div class="sub" id="tSub"></div></header>
-<div class="strip" id="strip" style="margin-top:10px"></div>
+<div id="stripSlot" style="margin-top:10px"><div class="strip" id="strip"></div></div>
 <div id="handSlot" style="margin-top:10px"><div class="hand-med" id="handMed" role="button" tabindex="0" aria-label="Show the hand full screen" aria-hidden="true"><div class="hand-canvas" id="talaHandCanvas"></div><div id="countNum" hidden></div></div></div>
 <div class="label" id="beatLabel">Tap Play to begin</div>
 <button id="play" type="button"></button>
@@ -1042,24 +1042,19 @@ document.addEventListener('visibilitychange', ()=>{
 /* ---- full-screen hand: only the name, the angas, the hand and its gesture ---- */
 let fsAngaEls = [], fsIsOpen = false;
 const ANGA_WORD = {laghu:'Laghu', dhruta:'Dhrutam', anudhruta:'Anudhrutam'};
-function fsBuild(name){
-  $('#fsName').textContent = name;
-  const host = $('#fsAngas'); host.innerHTML = ''; fsAngaEls = [];
-  if(talaType==='chapu'){ const s = document.createElement('span'); s.textContent = talaNameForState({type:'chapu', chapuPreset:talaChapuPreset}); host.appendChild(s); fsAngaEls[0] = s; return; }
-  talaAngas.forEach((a,i)=>{ const s = document.createElement('span'); s.textContent = TALA_ANGA_SYMBOL[a.type]+' '+ANGA_WORD[a.type]; host.appendChild(s); fsAngaEls[i] = s; });
-}
+function fsBuild(name){ $('#fsName').textContent = name; }
 function fsShow(beat){
   fsAngaEls.forEach((e,i)=>e.classList.toggle('cur', !!beat && (talaType==='chapu' || i===beat.angaIdx)));
   $('#fsGesture').textContent = beat ? (TALA_GESTURE_WORD[beat.gesture]||beat.gesture) : '';
 }
 function fsOpen(){
   if(fsIsOpen) return; fsIsOpen = true;
-  $('#fsHandHost').appendChild($('#handMed')); $('#fs').classList.add('open');
+  $('#fsHandHost').appendChild($('#handMed')); $('#fsAngas').appendChild($('#strip')); $('#fs').classList.add('open');
   try{ history.pushState({fs:1}, ''); }catch(e){}
 }
 function fsClose(fromPop){
   if(!fsIsOpen) return; fsIsOpen = false;
-  $('#handSlot').appendChild($('#handMed')); $('#fs').classList.remove('open');
+  $('#handSlot').appendChild($('#handMed')); $('#stripSlot').appendChild($('#strip')); $('#fs').classList.remove('open');
   if(!fromPop && history.state && history.state.fs){ try{ history.back(); }catch(e){} }
 }
 window.addEventListener('popstate', ()=>{ if(fsIsOpen) fsClose(true); });
