@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F5DDA6">
 <link rel="icon" href="data:,">
 <title>Tala practice</title>
-<!-- Build: 2026-12-28a -->
+<!-- Build: 2026-12-28b -->
 <style>
 :root{--bg:#FBF3E0;--ink:#3A2A1A;--mut:#7a6650;--line:#e4d3ae;--acc:#C8780A;--accd:#9A5B05;--on:#F2A900;--card:#fff;--hand-bg:#F5DDA6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -39,7 +39,7 @@ h1{margin:2px 0 0;font-size:1.35rem;line-height:1.2}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .row{display:flex;align-items:center;gap:8px}
 .row+.row{margin-top:8px}
-.lbl{font-size:.8rem;color:var(--mut);min-width:54px}
+.lbl{font-size:.8rem;color:var(--mut);min-width:64px}
 input[type=range]{flex:1;accent-color:#C8780A;height:28px;min-width:0}
 .sbtn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;height:40px;font-size:1.3rem;line-height:1;color:var(--ink);cursor:pointer}
 .sbtn:active{background:#f3e6c6}
@@ -70,7 +70,9 @@ select{height:40px;border:1px solid var(--line);border-radius:10px;background:#f
 </div>
 <div class="card" style="margin-top:10px">
   <div class="row"><span class="lbl">Sound</span><div class="seg" id="soundSeg"><button type="button" data-s="classic">Classic</button><button type="button" data-s="manjira">Manjira</button></div></div>
-  <div class="row"><span class="lbl">Drone</span><button class="pill" id="tpBtn" type="button" aria-pressed="false">Tanpura</button><select id="tpSa" aria-label="Sa"></select><div class="seg" id="tpTuneSeg"><button type="button" data-t="pa">Pa</button><button type="button" data-t="ma">Ma</button></div></div>
+  <div class="row"><span class="lbl">Tanpura</span><button class="pill" id="tpBtn" type="button" aria-pressed="false">On</button><select id="tpSa" aria-label="Sa"></select><div class="seg" id="tpTuneSeg"><button type="button" data-t="pa">Pa</button><button type="button" data-t="ma">Ma</button></div></div>
+  <div class="row"><span class="lbl">Tanpura volume</span><input type="range" id="tpVol" min="0" max="100" step="1" value="70" aria-label="Tanpura volume"></div>
+  <div class="sub" id="tpMsg" hidden style="margin-top:6px"></div>
   <div class="pills" style="margin-top:10px"><button class="pill" id="ciBtn" type="button" aria-pressed="true">Count-in</button><button class="pill" id="wlBtn" type="button" aria-pressed="true">Keep screen on</button></div>
 </div>
 <div class="foot">Shared by Varun &middot; &copy; Varun. Not for reuse without permission.</div>
@@ -858,6 +860,11 @@ function tpEqCurve(from, to){
   for(let i=0;i<c.length;i++){ const x=i/(c.length-1); c[i] = to>=from ? from+(to-from)*Math.sin(x*Math.PI/2) : to+(from-to)*Math.cos(x*Math.PI/2); }
   return c;
 }
+function tpApplyVol(instant){
+  if(!tpBus) return; const v = (+$('#tpVol').value)/100, val = v*v*TP_STUDIO_LEVEL, now = talaCtx.currentTime;   // squared, like the app: even to the ear
+  tpBus.gain.cancelScheduledValues(now); if(instant) tpBus.gain.setValueAtTime(val, now); else { tpBus.gain.setValueAtTime(tpBus.gain.value, now); tpBus.gain.setTargetAtTime(val, now, 0.04); }
+}
+function tpMsg(t){ const m = $('#tpMsg'); m.textContent = t||''; m.hidden = !t; }
 function tpGraph(){
   if(tpBus) return;
   const ctx = talaCtx || (talaCtx = getSharedAudioCtx());
@@ -865,7 +872,7 @@ function tpGraph(){
   const n = 4096, curve = new Float32Array(n), ceiling = 0.92;
   for(let i=0;i<n;i++){ const x=(i/(n-1))*2-1, ax=Math.abs(x); curve[i] = ax<=ceiling ? x : Math.sign(x)*(ceiling+(1-ceiling)*Math.tanh((ax-ceiling)/(1-ceiling))); }
   safety.curve = curve; safety.oversample = '2x';
-  tpBus = ctx.createGain(); tpBus.gain.value = TP_VOL*TP_VOL*TP_STUDIO_LEVEL;     // the app's 70% setting
+  tpBus = ctx.createGain(); tpApplyVol(true);
   tpBus.connect(safety); safety.connect(ctx.destination);
 }
 async function tpLoad(sa, tu){
@@ -899,8 +906,11 @@ async function tpSync(){
   if(!want){ if(tpVoice){ const v = tpVoice; tpVoice = null; tpFadeOut(v, 0.4); } return; }
   if(tpVoice && tpVoice.key===key) return;
   tpGraph();
+  if(!tpBufs[key]) tpMsg('Loading the tanpura\u2026');
   const buf = await tpLoad(tpSa, tpTu);
-  if(gen!==tpGen || !buf) return;          // something newer was asked for meanwhile
+  if(gen!==tpGen) return;                  // something newer was asked for meanwhile
+  if(!buf){ tpMsg('The tanpura could not be loaded. Check the internet connection and try again.'); return; }
+  tpMsg('');
   const ctx = talaCtx, src = ctx.createBufferSource();
   src.buffer = buf; src.loop = true;
   const g = ctx.createGain(); g.gain.value = 0; src.connect(g); g.connect(tpBus);
@@ -1052,6 +1062,7 @@ function init(){
   sel.addEventListener('change', ()=>{ tpSa = sel.value; tpLoad(tpSa, tpTu); tpSync(); });
   $$('#tpTuneSeg button').forEach(b=>b.addEventListener('click', ()=>{ tpTu = b.dataset.t; seg('#tpTuneSeg','t',tpTu); tpLoad(tpSa, tpTu); tpSync(); }));
   if(tpOn) tpLoad(tpSa, tpTu);
+  $('#tpVol').addEventListener('input', ()=>tpApplyVol(false));
   // tempo
   $('#talaTempo').addEventListener('input', ()=>setBpm($('#talaTempo').value));
   const nudge = d=>setBpm((+$('#talaTempo').value)+d);
