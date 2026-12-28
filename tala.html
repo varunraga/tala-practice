@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A hand showing a tala gesture inside a round frame, with the words Tala practice">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Build: 2026-12-28f -->
+<!-- Build: 2026-12-28g -->
 <style>
 :root{--bg:#FBF3E0;--ink:#3A2A1A;--mut:#7a6650;--line:#e4d3ae;--acc:#C8780A;--accd:#9A5B05;--on:#F2A900;--card:#fff;--hand-bg:#F5DDA6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -802,7 +802,7 @@ const SA_LABEL = {'C#':'C\u266F','D#':'D\u266F','F#':'F\u266F','G#':'G\u266F','A
 const BPM_MIN = 30, BPM_MAX = 400, CLICK_VOL = 0.6;
 function b64urlDecode(str){ str = str.replace(/-/g,'+').replace(/_/g,'/'); while(str.length % 4) str += '='; const bin = atob(str); return new TextDecoder().decode(Uint8Array.from(bin, c=>c.charCodeAt(0))); }
 // Reads a link made by the Tala practice link in the teacher's app. Anything that is not understood is ignored; nothing in a link can add or change anything but these few values.
-function parseLink(){
+function parseOldLink(){
   const m = /^#tala=([A-Za-z0-9_-]{1,6000})$/.exec(location.hash || '');
   if(!m) throw new Error('no link');
   const d = JSON.parse(b64urlDecode(m[1]));
@@ -820,6 +820,40 @@ function parseLink(){
     bpm: isFinite(bpm) ? Math.max(BPM_MIN, Math.min(BPM_MAX, bpm)) : 80,
     tick: d.s==='manjira' ? 'manjira' : 'classic',
     tp: d.p===1, sa: pick(d.sa, SA_LIST, 'C'), tu: d.u==='ma' ? 'ma' : 'pa'};
+}
+const K_JAATI = {t:'tishra', c:'chatushra', k:'khanda', m:'mishra', s:'sankeerna'}, K_NADAI = {n:'normal', t:'tishra', k:'khanda', m:'mishra', s:'sankeerna'},
+  K_MUKHI = {o:'off', t:'trimukhi', p:'panchamukhi', s:'saptamukhi'}, K_ANGA = {l:'laghu', d:'dhruta', u:'anudhruta'}, K_CHAPU = {k:'khanda', m:'mishra', v:'viloma'};
+const cleanSa = s=>{ s = String(s||'').replace(/^([A-G])s$/, '$1#'); return SA_LIST.includes(s) ? s : ''; };
+const cleanBpm = v=>{ const b = Math.round(+v); return isFinite(b) && b>0 ? Math.max(BPM_MIN, Math.min(BPM_MAX, b)) : 80; };
+// Short links. A ready-made tala has its own page (adi.html, dhruva.html ...) and the link carries only: tempo, Sa, Pa or Ma, and the click (m = manjira).
+//   adi.html#80,Cs,pa,m        (Sa left empty = tanpura off)
+// Any other tala goes to tala.html and carries its whole pattern:
+//   tala.html#x,tempo,Sa,Pa|Ma,click,name,type,flags,angas
+function parseShortLink(raw){
+  const f = raw.split(','), pre = window.TALA_PRESET;
+  let base, i;
+  if(pre){ base = pre; i = 0; }
+  else {
+    if(f[0]!=='x') throw new Error('no link');
+    i = 1;
+    let name = 'Tala'; try{ name = decodeURIComponent((f[i+4]||'').replace(/\+/g,' ')); }catch(e){}
+    name = name.replace(/\s+/g,' ').trim().slice(0,60) || 'Tala';
+    const ty = f[i+5]||'s', fl = (f[i+6]||'c1n0o'), an = (f[i+7]||'');
+    const kalai = fl[1]==='2' ? 2 : 1, nadai = K_NADAI[fl[2]]||'normal';
+    const angas = []; for(let k=0; k+2<an.length && angas.length<40; k+=3){ const t = K_ANGA[an[k]]; if(!t) continue; angas.push({type:t, kalai: an[k+1]==='2' ? 2 : 1, nadai: K_NADAI[an[k+2]]||nadai}); }
+    const chapu = K_CHAPU[ty];
+    if(!chapu && !angas.length) throw new Error('empty');
+    base = {name, type: chapu ? 'chapu' : 'suladi', chapuPreset: chapu||'khanda', jaati: K_JAATI[fl[0]]||'chatushra', kalai, nadai, dwiNadai: fl[3]==='1', mukhi: K_MUKHI[fl[4]]||'off', angas: chapu ? [] : angas};
+  }
+  const sa = cleanSa(f[i+1]);
+  return Object.assign({}, base, {bpm: cleanBpm(f[i]), tick: f[i+3]==='m' ? 'manjira' : 'classic', tp: !!sa, sa: sa||'C', tu: f[i+2]==='ma' ? 'ma' : 'pa'});
+}
+function parseLink(){
+  const h = (location.hash||'').replace(/^#/, '');
+  if(/^tala=/.test(h)) return parseOldLink();
+  if(!/^[A-Za-z0-9,%+._-]{0,400}$/.test(h)) throw new Error('bad link');
+  if(!window.TALA_PRESET && !h) throw new Error('no link');
+  return parseShortLink(h);
 }
 function talaNameForState(cur){
   const cap = x=>x.charAt(0).toUpperCase()+x.slice(1);

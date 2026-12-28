@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F5DDA6">
+<link rel="icon" href="data:,">
+<title>Eka tala practice</title>
+<meta name="description" content="Practise with the tala, hand gestures and tanpura. From Varun.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Varun, Carnatic music">
+<meta property="og:title" content="Eka tala practice">
+<meta property="og:description" content="With hand gestures and tanpura. From Varun.">
+<meta property="og:url" content="https://varunraga.github.io/tala-practice/eka.html">
+<meta property="og:image" content="https://varunraga.github.io/tala-practice/og-eka.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eka tala practice on a round hand picture">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Build: 2026-12-28g -->
+<style>
+:root{--bg:#FBF3E0;--ink:#3A2A1A;--mut:#7a6650;--line:#e4d3ae;--acc:#C8780A;--accd:#9A5B05;--on:#F2A900;--card:#fff;--hand-bg:#F5DDA6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100dvh;display:flex;justify-content:center}
+.wrap{width:100%;max-width:520px;padding:12px 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+header{text-align:center}
+h1{margin:2px 0 0;font-size:1.35rem;line-height:1.2}
+.sub{color:var(--mut);font-size:.88rem;margin-top:2px}
+.strip{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.anga{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:5px 6px 6px;transition:border-color .12s,background .12s;min-width:0}
+.anga.cur{border-color:var(--on);background:#FFF4D1}
+.anga .ah{display:flex;align-items:baseline;justify-content:center;gap:5px;font-size:.78rem;color:var(--mut);margin-bottom:4px;white-space:nowrap}
+.anga .ah b{font-size:1.05rem;color:var(--ink);font-weight:700}
+.boxes{display:flex;gap:4px;justify-content:center}
+.bx{min-width:30px;padding:3px 3px 2px;text-align:center;border-radius:8px;background:#F6EBD0;border:2px solid transparent;transition:background .06s,transform .06s}
+.bx b{display:block;font-size:1.05rem;line-height:1.1}
+.bx i{display:block;font-style:normal;font-size:.6rem;color:var(--mut);line-height:1.15}
+.bx.cur{background:var(--on);border-color:var(--accd);transform:scale(1.07)}
+.bx.cur i,.bx.cur b{color:#2a1a05}
+.hand-med{width:min(300px,80vw);aspect-ratio:1;border-radius:50%;margin:0 auto;border:5px solid #2C2C2F;background:var(--hand-bg);overflow:hidden;position:relative;box-shadow:0 10px 26px rgba(40,20,5,.18)}
+.hand-canvas{position:absolute;inset:0}
+.hand-canvas canvas{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;user-select:none;-webkit-user-select:none;pointer-events:none}
+#countNum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:7rem;font-weight:800;color:#C8780A;background:rgba(251,243,224,.78)}
+#countNum[hidden]{display:none}
+.label{text-align:center;min-height:1.4em;color:var(--mut);font-size:.95rem;margin-top:-2px}
+#play{appearance:none;border:0;border-radius:16px;background:var(--acc);color:#fff;font:700 1.25rem/1 inherit;font-family:inherit;padding:16px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;width:100%}
+#play:active{background:var(--accd)}
+#play svg{width:22px;height:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.row{display:flex;align-items:center;gap:8px}
+.row+.row{margin-top:8px}
+.lbl{font-size:.8rem;color:var(--mut);min-width:64px}
+input[type=range]{flex:1;accent-color:#C8780A;height:28px;min-width:0}
+.sbtn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;height:40px;font-size:1.3rem;line-height:1;color:var(--ink);cursor:pointer}
+.sbtn:active{background:#f3e6c6}
+#bpmIn{width:64px;height:40px;border:1px solid var(--line);border-radius:10px;text-align:center;font:700 1.05rem inherit;font-family:inherit;color:var(--ink);background:#fff}
+.tap{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;height:40px;padding:0 12px;font:600 .85rem inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{white-space:nowrap;appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;font:600 .88rem inherit;font-family:inherit;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--on);border-color:var(--accd);color:#2a1a05}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{appearance:none;border:0;background:#fff;color:var(--ink);padding:9px 14px;font:600 .88rem inherit;font-family:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--on);color:#2a1a05}
+select{height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;font:600 .95rem inherit;font-family:inherit;color:var(--ink);padding:0 8px}
+.err{text-align:center;padding:40px 14px}
+.foot{text-align:center;color:var(--mut);font-size:.72rem;margin-top:4px}
+
+#fs{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column;align-items:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));gap:8px}
+#fs.open{display:flex}
+#fs .top{width:100%;display:flex;align-items:center;justify-content:center;position:relative;min-height:44px}
+#fs .top h2{margin:0;font-size:1.25rem;text-align:center;padding:0 52px}
+#fsClose{position:absolute;right:0;top:0;appearance:none;border:1px solid var(--line);background:#fff;border-radius:12px;height:44px;padding:0 14px;font:600 .9rem inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+#fsAngas{width:100%}
+#fs .bx{min-width:34px}
+#fs .bx b{font-size:1.2rem}
+#fsHandHost{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+#fsHandHost .hand-med{width:min(calc(100vw - 24px),calc(100dvh - 250px),720px);margin:0}
+#fsGesture{font-size:1.3rem;font-weight:700;min-height:1.5em;text-align:center}
+#fs .ctl{display:flex;gap:10px;width:100%;max-width:360px}
+#fs .ctl button{flex:1;appearance:none;border:1px solid var(--line);background:#fff;border-radius:12px;height:46px;font:700 .95rem inherit;font-family:inherit;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+#fs .ctl button svg{width:16px;height:16px}
+.hand-med{cursor:pointer}
+#fs .hand-med{cursor:default}
+@media (orientation:landscape) and (max-height:560px){
+#fs.open{display:grid;grid-template-columns:1fr 290px;grid-template-rows:auto auto 1fr auto auto;column-gap:12px;align-items:center;justify-items:center}
+#fsHandHost{grid-column:1;grid-row:1/-1}
+#fsHandHost .hand-med{width:min(calc(100dvh - 24px),calc(100vw - 330px))}
+#fs .top,#fsAngas,#fsGesture,#fs .ctl{grid-column:2}
+#fs .top h2{padding:0}
+#fsClose{position:static;margin-left:8px}
+#fs .top{justify-content:space-between}
+}
+[hidden]{display:none!important}
+</style></head>
+<body><div class="wrap" id="app">
+<div class="err" id="err" hidden><h1>This link could not be opened</h1><p class="sub">Please ask your teacher to send the tala link again.</p></div>
+<div id="player" hidden>
+<header><h1 id="tName"></h1><div class="sub" id="tSub"></div></header>
+<div id="stripSlot" style="margin-top:10px"><div class="strip" id="strip"></div></div>
+<div id="handSlot" style="margin-top:10px"><div class="hand-med" id="handMed" role="button" tabindex="0" aria-label="Show the hand full screen" aria-hidden="true"><div class="hand-canvas" id="talaHandCanvas"></div><div id="countNum" hidden></div></div></div>
+<div class="label" id="beatLabel">Tap Play to begin</div>
+<button id="play" type="button"></button>
+<div class="card" style="margin-top:10px">
+  <div class="row"><span class="lbl">Tempo</span><button class="sbtn" id="bpmMinus" aria-label="Slower">&minus;</button><input type="range" id="talaTempo" min="30" max="400" step="1" value="80" aria-label="Tempo"><button class="sbtn" id="bpmPlus" aria-label="Faster">+</button></div>
+  <div class="row"><span class="lbl"></span><input id="bpmIn" type="number" inputmode="numeric" min="30" max="400" aria-label="Beats per minute"><span class="sub">BPM</span><button class="tap" id="tap" type="button" style="margin-left:auto">Tap tempo</button></div>
+</div>
+<div class="card" style="margin-top:10px">
+  <div class="row"><span class="lbl">Sound</span><div class="seg" id="soundSeg"><button type="button" data-s="classic">Classic</button><button type="button" data-s="manjira">Manjira</button></div></div>
+  <div class="row"><span class="lbl">Tanpura</span><button class="pill" id="tpBtn" type="button" aria-pressed="false">On</button><select id="tpSa" aria-label="Sa"></select><div class="seg" id="tpTuneSeg"><button type="button" data-t="pa">Pa</button><button type="button" data-t="ma">Ma</button></div></div>
+  <div class="row"><span class="lbl">Tanpura volume</span><input type="range" id="tpVol" min="0" max="100" step="1" value="70" aria-label="Tanpura volume"></div>
+  <div class="sub" id="tpMsg" hidden style="margin-top:6px"></div>
+  <div class="pills" style="margin-top:10px"><button class="pill" id="ciBtn" type="button" aria-pressed="true">Count-in</button><button class="pill" id="wlBtn" type="button" aria-pressed="true">Keep screen on</button></div>
+</div>
+<div class="foot" id="handHint" style="margin-top:-4px">Tap the hand to see it full screen</div>
+<div class="foot">Shared by Varun &middot; &copy; Varun. Not for reuse without permission.</div>
+</div>
+</div>
+<div id="fs" role="dialog" aria-label="Full screen hand"><div class="top"><h2 id="fsName"></h2><button id="fsClose" type="button">Close</button></div>
+<div id="fsAngas"></div><div id="fsHandHost"></div><div id="fsGesture"></div>
+<div class="ctl"><button id="fsPlay" type="button"></button><button id="fsStop" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="2.5" fill="currentColor"/></svg><span>Stop</span></button></div></div>
+<script>
+window.TALA_PRESET={"name": "Eka", "type": "suladi", "chapuPreset": "khanda", "jaati": "chatushra", "kalai": 1, "nadai": "normal", "dwiNadai": false, "mukhi": "off", "angas": [{"type": "laghu", "kalai": 1, "nadai": "normal"}]};
+/* ===== Tala practice page: one player, no editing. Beat logic, hand pictures and click sounds are the same code as the Svara Raga Laya app. ===== */
+const DUMMY_HOLD = {};
+const $ = (s, r)=> (r||document).querySelector(s) || document.createElement('div');
+const $$ = (s, r)=> Array.from((r||document).querySelectorAll(s));
+function toast(){} function dbgCatch(){} function debugLog(){}
+function lsGet(k, d=null){ try{ const v = localStorage.getItem('tala_'+k); return v===null ? d : v; }catch(e){ return d; } }
+function lsSet(k, v){ try{ localStorage.setItem('tala_'+k, v); }catch(e){} }
+let sharedAudioCtx = null;
+function getSharedAudioCtx(){
+  if(!sharedAudioCtx) sharedAudioCtx = new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});
+  return sharedAudioCtx;
+}
+function decodeAudioCompat(ctx, arrayBuffer){
+  return new Promise((resolve, reject)=>{
+    const p = ctx.decodeAudioData(arrayBuffer, resolve, reject);
+    if(p && typeof p.then==='function') p.then(resolve, reject);
+  });
+}
+const talaDockMQ = {matches:true};
+/* ---- from the app, lines 4716-4834 ---- */
+const TALA_JAATI_COUNTS = {tishra:3, chatushra:4, khanda:5, mishra:7, sankeerna:9};
+const TALA_ANGA_SYMBOL = {laghu:'|', dhruta:'O', anudhruta:'U'}; // the traditional shorthand — shown alongside the anga name wherever it appears
+const SULADI_TALA_PRESETS = {
+  dhruva:  {name:'Dhruva Tala',  angas:['laghu','dhruta','laghu','laghu']},
+  matya:   {name:'Matya Tala',   angas:['laghu','dhruta','laghu']},
+  rupaka:  {name:'Rupaka Tala',  angas:['dhruta','laghu']},
+  jhampa:  {name:'Jhampa Tala',  angas:['laghu','anudhruta','dhruta']},
+  triputa: {name:'Triputa Tala', angas:['laghu','dhruta','dhruta']},
+  ata:     {name:'Ata Tala',     angas:['laghu','laghu','dhruta','dhruta']},
+  eka:     {name:'Eka Tala',     angas:['laghu']},
+};
+function talaAngaSymbolString(angaTypes){ return angaTypes.map(t=>TALA_ANGA_SYMBOL[t]).join(' '); }
+const TALA_FINGER_CYCLE = ['little','ring','middle','index','thumb'];
+function talaLaghuBeats(jaati){
+  const n = TALA_JAATI_COUNTS[jaati];
+  const seq = ['clap'];
+  for(let i=0;i<n-1;i++) seq.push(TALA_FINGER_CYCLE[i % TALA_FINGER_CYCLE.length]);
+  return seq;
+}
+function talaFullBeatSequence(angas, jaati){
+  const beats = [];
+  let bn = 0;   // real beat number: the strikes that show one beat's 3 / 5 / 7 aksharas all share it
+  const AK = { normal:4, tishra:3, khanda:5, mishra:7 };   // aksharas in one beat of each nadai
+  const TALA_MUKHI_NADAI = { trimukhi:'tishra', panchamukhi:'khanda', saptamukhi:'mishra' };
+  const splitsTableMatched = { normal:[4], tishra:[2,4], khanda:[4,2,4], mishra:[2,4,4,4] };
+  const splitsTableCompressed = { tishra:[2,4], khanda:[4,2,4], mishra:[2,4,4,4] }; // no 'normal' entry — stays unsplit
+  angas.forEach((angaObj, angaIdx)=>{
+    const anga = angaObj.type;
+    const angaKalai = angaObj.kalai || 1;
+    const angaNadai = angaObj.nadai || 'normal';
+    const reps = angaKalai===2 ? 2 : 1;
+    let seq;
+    if(anga==='laghu') seq = talaLaghuBeats(jaati);
+    else if(anga==='dhruta') seq = ['clap','wave'];
+    else seq = ['clap']; // anudhruta
+    const angaBeats = [];
+    seq.forEach((gesture,i)=>{
+      for(let k=0;k<reps;k++) angaBeats.push({anga, gesture, angaIdx, beatIdxInAnga:i, kalaiRep:k, durationFrac:1});
+    });
+
+    if(talaMukhi!=='off'){
+      // Mukhi Talas: splits by GESTURE across the whole tala, not by whole-anga — every clap anywhere
+      // gets the selected Mukhi Nadai's split, every finger/wave anywhere gets Chatushra's — both
+      // always at matched pace (confirmed), since this is fundamentally a mixed-Nadai technique like
+      // Dwi Nadai, just driven by gesture type instead of an explicit per-anga choice.
+      const mukhiNadaiName = TALA_MUKHI_NADAI[talaMukhi];
+      angaBeats.forEach(b=>{
+        const nm = b.gesture==='clap' ? mukhiNadaiName : 'normal';
+        const fractions = splitsTableMatched[nm];
+        fractions.forEach((frac,idx)=>{ beats.push({...b, durationFrac: b.durationFrac*frac, nadaiPart:idx, beatNo:bn, sub:idx, subCount:fractions.length, aks:AK[nm]}); });
+        bn++;
+      });
+      return;
+    }
+
+    // Nadai: every beat splits into same-gesture sub-strikes (confirmed: keep the ORIGINAL gesture for
+    // every sub-strike — a ring-finger beat becomes ring-ring-ring, not a different gesture each time —
+    // only the internal timing pattern is borrowed). Tishra/Khanda/Mishra use RAW (non-normalized)
+    // akshara multipliers with the shared speedup, so one akshara takes the same real time regardless
+    // of which is selected. 'normal' only joins this same matched-pace system when Dwi Nadai is active
+    // (needed for seamless mixing) — with Dwi Nadai off, 'normal' stays exactly as it always has:
+    // unsplit, no speedup, matching every existing tala's behavior precisely.
+    const splitsTable = talaDwiNadai ? splitsTableMatched : splitsTableCompressed;
+    const fractions = splitsTable[angaNadai];
+    if(fractions){
+      angaBeats.forEach(b=>{
+        fractions.forEach((frac,idx)=>{ beats.push({...b, durationFrac: b.durationFrac*frac, nadaiPart:idx, beatNo:bn, sub:idx, subCount:fractions.length, aks:AK[angaNadai]}); });
+        bn++;
+      });
+    } else {
+      angaBeats.forEach(b=>{ beats.push({...b, beatNo:bn, sub:0, subCount:1, aks:AK.normal}); bn++; });
+    }
+  });
+  return beats;
+}
+function talaChapuBeatSequence(preset){
+  // Chapu talas are fixed presets (not built from Laghu/Dhruta/Anudhruta). durationFrac is in half-akshara units, so the
+  // strike timing is unchanged. What counts as a BEAT: a beat of 3 aksharas is shown by a two-strike chapu (1 + 2 aksharas) but it
+  // is still ONE beat. Khanda Chapu = 2 beats (2 + 3 aksharas); Mishra Chapu = 3 beats (3 + 2 + 2); Viloma Chapu = 3 beats (2 + 2 + 3).
+  const one = (gesture, units, beatNo, aks)=>({anga:'chapu', gesture, durationFrac:units, beatNo, sub:0, subCount:1, aks});
+  const chapu = (gesture, beatNo)=>[
+    {anga:'chapu', gesture, durationFrac:2, nadaiPart:0, beatNo, sub:0, subCount:2, aks:3},
+    {anga:'chapu', gesture, durationFrac:4, nadaiPart:1, beatNo, sub:1, subCount:2, aks:3}
+  ];
+  if(preset==='mishra') return [...chapu('wave',0), one('clap',4,1,2), one('clap',4,2,2)];
+  if(preset==='viloma') return [one('clap',4,0,2), one('clap',4,1,2), ...chapu('wave',2)];
+  return [one('clap',4,0,2), ...chapu('clap',1)];   // Khanda Chapu
+}
+function talaCurrentBeats(){
+  return talaType==='chapu' ? talaChapuBeatSequence(talaChapuPreset) : talaFullBeatSequence(talaAngas, talaJaati);
+}
+// The strikes above are what plays (sound, hand, timing). Everything that COUNTS or DRAWS works on real beats:
+function talaBeatList(strikes){   // [{i0, n, b (first strike), frac, aks, strikes:[indexes]}] one per real beat
+  const out = [];
+  strikes.forEach((st,i)=>{
+    const k = st.beatNo;
+    if(!out[k]) out[k] = {i0:i, n:0, b:st, frac:0, aks:st.aks||0, strikes:[]};
+    const g = out[k]; g.n++; g.frac += (st.durationFrac||1); g.strikes.push(i);
+  });
+  return out;
+}
+function talaBeatCount(strikes){ return strikes.length ? strikes[strikes.length-1].beatNo+1 : 0; }
+function talaTotalAksharas(strikes){ return strikes.reduce((a,st)=>a+(st.sub===0 ? (st.aks||0) : 0), 0); }
+function talaAngaAkList(){   // aksharas in each anga of the cycle, counted from its real beats (follows Kalai, Nadai, Dwi Nadai and Mukhi)
+  const out = talaAngas.map(()=>0);
+  try{ talaFullBeatSequence(talaAngas, talaJaati).forEach(st=>{ if(st.sub===0 && st.angaIdx!==undefined) out[st.angaIdx] += st.aks; }); }catch(e){ dbgCatch('talaAngaAkList', e); }
+  return out;
+}
+
+let talaAngas = [], talaJaati = 'chatushra', talaKalai = 1, talaNadai = 'normal', talaDwiNadai = false, talaMukhi = 'off', talaType = 'suladi', talaChapuPreset = 'khanda', talaPlaying = false, talaTimer = null, talaBeatIdx = 0, talaCtx = null;
+
+const TALA_NADAI_AKSHARA_COUNT = { tishra:3, khanda:5, mishra:7 }; // classical akshara (time-value) count per beat, for the displayed total only — matches TALA_JAATI_COUNTS' same values. 'normal' isn't listed here since it's a flat 4 regardless of Nadai/Dwi Nadai (handled directly below). Does not feed into actual playback/hand-animation timing in any way — that stays driven entirely by talaFullBeatSequence/splitsTable, unchanged.
+function talaAngaCount(angaObj){
+  const type = angaObj.type, kalai = angaObj.kalai||1, nadai = angaObj.nadai||'normal';
+  const base = type==='laghu' ? TALA_JAATI_COUNTS[talaJaati] : (type==='dhruta' ? 2 : 1);
+  // Chatushra is 4 aksharas per beat, Tishra 3, Khanda 5, Mishra 7. Display-only figure; it has no bearing on playback timing.
+  const nadaiMult = nadai==='normal' ? 4 : (TALA_NADAI_AKSHARA_COUNT[nadai]||1);
+  return base * (kalai===2?2:1) * nadaiMult;
+}
+/* ---- from the app, lines 5159-5164 ---- */
+const TALA_SPEEDUP_MULTIPLIER = 3; // Khanda/Mishra Chapu (10/14 aksharas) pack noticeably more aksharas
+// into the same span than a typical Suladi tala, so the same BPM value would otherwise make them feel
+// noticeably slower — this brings the felt pace back in line. Tishra/Khanda/Mishra Nadai (single-nadai
+// mode) use raw (non-normalized) akshara multipliers with this same speedup, so one akshara takes the
+// same real time regardless of which is selected. Dwi Nadai mode always needs it too, uniformly across
+// every anga (including 'normal'), since matching pace across mixed nadais is the entire point of it.
+/* ---- from the app, lines 5224-5262 ---- */
+const TALA_MANJIRA_BACKHAND = 'audio/manjira-closed-v2.mp3';
+const TALA_MANJIRA_OTHER = 'audio/manjira-open-v2.mp3';
+let talaTickSound = 'classic';
+let talaManjiraBackhandBuf = null, talaManjiraOtherBuf = null, talaManjiraLoading = false;
+function talaDecodeAudioDataCompat(ctx, arrayBuffer){
+  // some older WebKit/Safari versions only support the callback form of decodeAudioData,
+  // not the Promise-based one — this works correctly either way
+  return new Promise((resolve, reject)=>{
+    const maybePromise = ctx.decodeAudioData(arrayBuffer, resolve, reject);
+    if(maybePromise && typeof maybePromise.then==='function') maybePromise.then(resolve, reject);
+  });
+}
+function talaDataURItoArrayBuffer(dataURI){
+  // fetch() on data: URIs is known to be unreliable across browsers ("Failed to fetch" in some
+  // even though the URI is perfectly valid) — atob() sidesteps that entirely and has been
+  // universally, reliably supported for base64 decoding since the earliest browsers
+  const base64 = dataURI.slice(dataURI.indexOf(',')+1);
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++) bytes[i] = binary.charCodeAt(i);
+  return bytes.buffer;
+}
+async function talaEnsureManjiraLoaded(quiet){
+  if(talaManjiraBackhandBuf && talaManjiraOtherBuf) return;
+  if(talaManjiraLoading) return;
+  talaManjiraLoading = true;
+  if(!quiet) toast('Loading Manjira sounds…');
+  if(!talaCtx) talaCtx = getSharedAudioCtx();
+  try{
+    const a1 = await (await fetch(TALA_MANJIRA_BACKHAND)).arrayBuffer();
+    const a2 = await (await fetch(TALA_MANJIRA_OTHER)).arrayBuffer();
+    const [b1, b2] = await Promise.all([talaDecodeAudioDataCompat(talaCtx, a1), talaDecodeAudioDataCompat(talaCtx, a2)]);
+    talaManjiraBackhandBuf = b1; talaManjiraOtherBuf = b2;
+    if(!quiet) toast('Manjira sounds ready');
+  }catch(e){
+    toast('Could not load Manjira sounds: '+(e && e.message ? e.message : e));
+  }
+  talaManjiraLoading = false;
+}
+/* ---- from the app, lines 5279-5336 ---- */
+let talaVoices = [];
+function talaVoiceAdd(src, when){ talaVoices.push({src, when}); if(talaVoices.length>80) talaVoices = talaVoices.slice(-40); }
+function talaVoicesCancel(){
+  const now = talaCtx ? talaCtx.currentTime : 0;
+  talaVoices.forEach(v=>{ if(v.when>now){ try{ v.src.stop(0); }catch(e){} } });
+  talaVoices = [];
+}
+// Classic: a hard-wood tick (wooden knock over the old triangle tone), built once as two small buffers
+let talaClassicBufs = null;
+function talaClassicBuf(ctx, kind){
+  if(!talaClassicBufs || talaClassicBufs.sr!==ctx.sampleRate){
+    const sr = ctx.sampleRate, n = Math.round(0.16*sr);
+    const make = f=>{
+      const b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0), wood = new Float32Array(n), tone = new Float32Array(n);
+      let seed = 1234567, lp = 0, hpPrev = 0, hpOut = 0;
+      const aHp = Math.exp(-2*Math.PI*2500/sr), aLp = 1-Math.exp(-2*Math.PI*8000/sr);
+      const modes = [[1,1,0.02],[2.1,0.5,0.012],[3.4,0.28,0.008],[5.2,0.15,0.005]];
+      for(let i=0;i<n;i++){
+        const t = i/sr;
+        seed = (seed*1664525 + 1013904223)>>>0;
+        const w = seed/4294967296*2-1;
+        hpOut = aHp*(hpOut + w - hpPrev); hpPrev = w;
+        lp += aLp*(hpOut - lp);
+        let s = 0; const att = Math.min(1, t/0.0003);
+        for(const m of modes) s += m[1]*Math.sin(2*Math.PI*f*m[0]*t)*att*Math.exp(-t/m[2]);
+        wood[i] = s + 0.25*lp*Math.min(1, t/0.0002)*Math.exp(-t/0.0025);
+        const ph = (f*t)%1;
+        tone[i] = (ph<0.5 ? 4*ph-1 : 3-4*ph)*Math.min(1, t/0.002)*Math.exp(-t/0.014);
+      }
+      let mw = 1e-9, mt = 1e-9, pk = 1e-9;
+      for(let i=0;i<n;i++){ mw = Math.max(mw, Math.abs(wood[i])); mt = Math.max(mt, Math.abs(tone[i])); }
+      for(let i=0;i<n;i++){ d[i] = 0.65*wood[i]/mw + 0.35*tone[i]/mt; pk = Math.max(pk, Math.abs(d[i])); }
+      for(let i=0;i<n;i++) d[i] *= 0.9/pk;
+      return b;
+    };
+    talaClassicBufs = {sr, clap:make(950), other:make(1650)};   // lower pitch marks the clap, higher the finger counts and wave (as before)
+  }
+  return kind==='clap' ? talaClassicBufs.clap : talaClassicBufs.other;
+}
+function talaClassicPlay(ctx, when, gesture, vol, extraDest){
+  const src = ctx.createBufferSource(); src.buffer = talaClassicBuf(ctx, gesture==='clap' ? 'clap' : 'other');
+  const g = ctx.createGain(); g.gain.value = vol*(gesture==='clap' ? 0.6 : 0.42);
+  src.connect(g); g.connect(ctx.destination);
+  if(extraDest) g.connect(extraDest);
+  src.start(when); talaVoiceAdd(src, when); return src;
+}
+// Manjira strike: it rings as recorded; the next strike cuts the last ring short, so fast tempos stay clean (also on Bluetooth speakers)
+let talaManjiraLast = null;
+function talaManjiraPlay(ctx, buf, vol, when, extraDest, dest){
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  const g = ctx.createGain(); g.gain.setValueAtTime(Math.max(vol, 0.0001), when);
+  if(talaManjiraLast && talaManjiraLast.ctx===ctx){ try{ talaManjiraLast.g.gain.setTargetAtTime(0.0001, when, 0.03); }catch(e){} }
+  talaManjiraLast = {ctx, g};
+  src.connect(g); g.connect(dest || ctx.destination);
+  if(extraDest) g.connect(extraDest);
+  src.start(when); src.stop(when+1.6); talaVoiceAdd(src, when);
+  return src;
+}
+/* ---- from the app, lines 5612-6003 ---- */
+const TALA_HAND_W = 1195, TALA_HAND_H = 1316;
+const TALA_HAND_COUNTS = {h:12, g:12, wu:24, wd:24, pb:8, pr:6, s:3};   // s = the fingers opening after a clap (and closing before one)
+const TALA_HAND_REST = 0.5;                       // how much of a wave the palm stays up
+let talaHandFrames = null, talaHandLoading = null;
+// The grey around the hand in each picture can be swapped for a soft colour. The recolouring is done once, when a picture loads, so drawing during a tala is exactly as before.
+const TALA_HAND_BGS = {saffron:'#F5DDA6', sage:'#D9E6D3', sky:'#D8E4F0', grey:null};
+// Hand pictures: the illustrated hand (img/hand4)
+function talaHandDir(){ return 'img/hand4/'; }
+function talaHandBgGet(){ const v = lsGet('tala_hand_bg','saffron'); return (v in TALA_HAND_BGS) ? v : 'saffron'; }
+function talaHandBgCol(){ return TALA_HAND_BGS[talaHandBgGet()] || '#bababa'; }
+function talaHandBgCss(){ document.documentElement.style.setProperty('--hand-bg', talaHandBgCol()); $$('#talaHbg button').forEach(b=>{ const on = b.dataset.bg===talaHandBgGet(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+// ---- getting the hand pictures ready ----
+// About a hundred pictures are fetched, and their backdrop recoloured, for one tala. That work is done by a helper in the background (a worker), so the screen never waits for it,
+// and the pictures of the first beats come first: pressing Play straight away no longer makes the hand skip. Where a phone has no such helper, it is done here, one picture at a time with pauses.
+let talaHandBlobs = {}, talaHandMade = {}, talaHandWant = new Set(), talaHandQueue = [], talaHandBusy = new Set(), talaHandWaiters = [], talaHandFailed = new Set();
+let talaHandWk = null, talaHandWkJobs = {}, talaHandWkId = 0;   // null = not tried yet, false = this phone cannot
+function talaHandPixels(d, t){
+  for(let i=0; i<d.length; i+=4){
+    const r = d[i], g = d[i+1], b = d[i+2], sat = Math.max(r,g,b)-Math.min(r,g,b);
+    let w = 1-(sat-7)/27; w = w<0 ? 0 : w>1 ? 1 : w;               // no colour in the pixel = backdrop; skin has plenty
+    if(w===0) continue;
+    const k = Math.min((r+g+b)/570, 1.12);                          // keeps the soft shadow and the edge fade of the picture
+    d[i] = r*(1-w)+t[0]*k*w; d[i+1] = g*(1-w)+t[1]*k*w; d[i+2] = b*(1-w)+t[2]*k*w;
+  }
+}
+function talaHandWorker(){
+  if(talaHandWk!==null) return talaHandWk;
+  try{
+    if(typeof Worker==='undefined' || typeof OffscreenCanvas==='undefined' || typeof createImageBitmap==='undefined') return (talaHandWk = false);
+    const src = talaHandPixels.toString()+';onmessage=async e=>{const {id,blob,t}=e.data;try{const im=await createImageBitmap(blob),w=im.width,h=im.height,x=new OffscreenCanvas(w,h).getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0);if(im.close)im.close();const p=x.getImageData(0,0,w,h);talaHandPixels(p.data,t);postMessage({id,w,h,buf:p.data.buffer},[p.data.buffer]);}catch(_){postMessage({id,bad:1});}}';
+    const url = URL.createObjectURL(new Blob([src], {type:'text/javascript'}));
+    const mk = ()=>{ const w = new Worker(url); w.onmessage = e=>{ const j = talaHandWkJobs[e.data.id]; delete talaHandWkJobs[e.data.id]; if(j) j(e.data); };
+      w.onerror = ()=>{ talaHandWk = false; const all = talaHandWkJobs; talaHandWkJobs = {}; Object.values(all).forEach(j=>j({bad:1})); }; return w; };
+    talaHandWk = [mk(), mk()];
+  }catch(e){ dbgCatch('talaHandWorker', e); talaHandWk = false; }
+  return talaHandWk;
+}
+async function talaHandRecolor(blob, bg){   // the picture on the chosen backdrop, ready to draw
+  const col = TALA_HAND_BGS[bg], t = col && [1,3,5].map(i=>parseInt(col.substr(i,2),16)), wk = col && talaHandWorker();
+  if(wk){
+    const id = ++talaHandWkId, r = await new Promise(res=>{ talaHandWkJobs[id] = res; wk[id%wk.length].postMessage({id, blob, t}); });
+    if(!r.bad){ const c = document.createElement('canvas'); c.width = r.w; c.height = r.h; c.getContext('2d', {willReadFrequently:true}).putImageData(new ImageData(new Uint8ClampedArray(r.buf), r.w, r.h), 0, 0); return c; }
+    talaHandWk = false;
+  }
+  const im = new Image(), u = URL.createObjectURL(blob); im.src = u;
+  await new Promise((res,rej)=>{ im.onload = res; im.onerror = rej; }); if(im.decode) await im.decode().catch(()=>{});
+  const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d', {willReadFrequently:true}); x.drawImage(im, 0, 0); URL.revokeObjectURL(u);
+  if(col){ const p = x.getImageData(0, 0, c.width, c.height); talaHandPixels(p.data, t); x.putImageData(p, 0, 0); await new Promise(z=>setTimeout(z, 40)); }   // a pause, so the hand can move in between
+  return c;
+}
+async function talaHandBlob(k){
+  for(let n=0;;n++){
+    try{ const r = await fetch(talaHandSrc(k)+(n ? '?r='+n : '')); if(!r.ok) throw new Error('hand picture '+r.status); return await r.blob(); }
+    catch(e){ if(n>=2) throw e; await new Promise(z=>setTimeout(z, 300*(n+1))); }
+  }
+}
+const talaHandReady = k=>!!talaHandFrames[k] && talaHandMade[k]===talaHandBgGet();
+// the order: the resting hand, then beat by beat what is needed; inside a set the two ends first, then the middle, so that a set is usable early (a missing picture is replaced by its neighbour)
+function talaHandOrder(beats, want){
+  const out = new Set(['h_00']), add = g=>{ const a = talaHandGroupKeys(g), n = a.length, seen = new Set(); for(let s=n-1; ; s=Math.floor(s/2)){ for(let i=0;i<n;i+=Math.max(1,s)) if(!seen.has(i)){ seen.add(i); out.add(a[i]); } if(s<=1) break; } };
+  add('h');
+  (beats||[]).forEach((b,i,all)=>{ const g = b.gesture, nx = all[(i+1)%all.length].gesture, f = q=>!!q && q!=='clap' && q!=='wave';
+    if(g==='wave'){ add('wu'); add('pb'); add('wd'); } else if(f(g)) add('g_'+g);
+    if(g==='clap' && f(nx)) add('s_'+nx); if(f(g) && nx==='clap') add('s_'+g); });
+  want.forEach(k=>out.add(k)); return [...out].filter(k=>want.has(k));
+}
+function talaHandPump(){
+  const lim = talaHandWorker() ? 4 : 1;
+  while(talaHandBusy.size<lim && talaHandQueue.length){
+    const k = talaHandQueue.shift(); if(talaHandBusy.has(k) || !talaHandWant.has(k) || talaHandReady(k)) continue;
+    talaHandBusy.add(k); const bg = talaHandBgGet();
+    (async()=>{
+      try{
+        const blob = talaHandBlobs[k] || await talaHandBlob(k); if(!talaHandWant.has(k)) return;
+        talaHandBlobs[k] = blob; const c = await talaHandRecolor(blob, bg); if(!talaHandWant.has(k)) return;
+        talaHandFrames[k] = c; talaHandMade[k] = bg; talaHandFailed.delete(k);
+        if(k==='h_00' && !talaPlaying) talaHandRest();
+      }catch(e){ talaHandFailed.add(k); dbgCatch('talaHandPump', e); }
+    })().finally(()=>{ talaHandBusy.delete(k); if(talaHandWant.has(k) && !talaHandReady(k) && !talaHandFailed.has(k) && !talaHandQueue.includes(k)) talaHandQueue.unshift(k); talaHandPump(); });
+  }
+  if(!talaHandQueue.length && !talaHandBusy.size){ const w = talaHandWaiters; talaHandWaiters = []; w.forEach(f=>f(talaHandFrames)); }
+}
+function talaHandBgSet(v){
+  if(!(v in TALA_HAND_BGS)) return; lsSet("tala_hand_bg", v); talaHandBgCss();
+  // until a picture's turn it keeps the old colour, so the hand is never blank
+  if(!talaHandFrames) talaHandFrames = {}; let beats = []; try{ beats = talaCurrentBeats(); }catch(e){ dbgCatch('talaHandBgSet', e); }
+  talaHandFailed.clear(); talaHandQueue = talaHandOrder(beats, talaHandWant).filter(k=>!talaHandReady(k)); talaHandPump();
+}
+
+function talaHandGroupKeys(g){
+  const k = [], P = n=>String(n).padStart(2,'0');
+  if(g==='h') for(let i=0;i<TALA_HAND_COUNTS.h;i++) k.push('h_'+P(i));
+  else if(g.startsWith('g_')) for(let i=0;i<TALA_HAND_COUNTS.g;i++) k.push(g+'_'+P(i));
+  else if(g.startsWith('s_')) for(let i=0;i<TALA_HAND_COUNTS.s;i++) k.push(g+'_'+P(i));
+  else if(g==='wu'||g==='wd') for(let i=0;i<TALA_HAND_COUNTS[g];i++) k.push(g+'_'+P(i));
+  else if(g==='pb') for(let i=0;i<TALA_HAND_COUNTS.pb;i++) k.push('pb_'+P(i));
+  if(g==='pb') for(let i=0;i<TALA_HAND_COUNTS.pr;i++) k.push('pq_'+P(i));   // the raised palm between two touches (illustrated hand only)
+  return k;
+}
+// which picture groups a beat list needs (the clap frames always; a finger's frames only if the tala uses that finger; waves only if it has a wave)
+function talaHandNeed(beats){
+  const n = new Set(['h']);
+  const isF = g=>!!g && g!=='clap' && g!=='wave';
+  (beats||[]).forEach((b,i,all)=>{
+    const nx = all[(i+1)%all.length];
+    if(b.gesture==='clap' && isF(nx.gesture)) n.add('s_'+nx.gesture);
+    if(isF(b.gesture) && nx.gesture==='clap') n.add('s_'+b.gesture);
+    if(b.gesture==='wave'){ n.add('wu'); n.add('wd'); n.add('pb'); }   // pb (palm touches) too: in 2 kalai the repeats of a wave are one wave and touch for every strike
+    else if(b.gesture && b.gesture!=='clap') n.add('g_'+b.gesture);
+  });
+  return n;
+}
+let talaHandSig = '';
+function talaHandEnsure(beats){
+  const need = talaHandNeed(beats), sig = [...need].sort().join();
+  if(!talaHandFrames) talaHandFrames = {};
+  if(sig===talaHandSig && talaHandLoading) return talaHandLoading;
+  talaHandSig = sig;
+  const want = new Set(); need.forEach(g=>talaHandGroupKeys(g).forEach(k=>want.add(k)));
+  Object.keys(talaHandMasks).forEach(k=>{ if(!want.has(k)){ delete talaHandMasks[k]; delete talaHandMarks[k]; } });
+  want.forEach(k=>{ if(k.charAt(0)==='g' && !talaHandMasks[k]){ const mi = new Image(); mi.onload = ()=>{ if(want.has(k)){ talaHandMasks[k] = mi; talaHandMarkWarm(k); } }; mi.src = talaHandDir()+'m_'+k.slice(2)+'.png'; } });   // finger shapes: a missing one just means no colour change
+  Object.keys(talaHandFrames).forEach(k=>{ if(!want.has(k)){ delete talaHandFrames[k]; delete talaHandMade[k]; delete talaHandBlobs[k]; } });   // frames the tala doesn't use are let go, to spare the phone's memory
+  talaHandWant = want; talaHandFailed.clear();
+  talaHandQueue = talaHandOrder(beats, want).filter(k=>!talaHandReady(k));
+  talaHandLoading = new Promise(res=>talaHandWaiters.push(res)); talaHandPump();
+  return talaHandLoading;
+}
+function talaHandLoad(){ return talaHandEnsure([]); }
+const talaSS = x=>{ x = Math.max(0,Math.min(1,x)); return x*x*(3-2*x); };
+const talaPad = n=>String(n).padStart(2,'0');
+// the fall / touch / lift of a clap or a finger: lands at 34% of the window, rests a moment, then lifts
+function talaHandCurve(t){ if(t<.34) return 1-Math.pow(t/.34,2.2); if(t<.42) return 0; const u = (t-.42)/.58; return u>=1 ? 1 : 1-Math.pow(1-u,2.2); }
+// where the window sits inside its real beat: the strikes of one beat share a beatNo, durationFrac is each strike's length
+function talaHandGroup(beats, idx){
+  const b = beats[idx];
+  // the strikes of one beat share a beatNo; in 2 kalai the two repeats of a wave count as ONE wave (turn up once, touch for every strike, turn back once)
+  const same = x=> x.beatNo===b.beatNo || (b.gesture==='wave' && x.gesture==='wave' && b.anga!=='chapu' && x.anga===b.anga && x.angaIdx===b.angaIdx && x.beatIdxInAnga===b.beatIdxInAnga);
+  let i0 = idx; while(i0>0 && same(beats[i0-1])) i0--;
+  let i1 = idx; while(i1<beats.length-1 && same(beats[i1+1])) i1++;
+  const U = {}; for(let i=i0;i<=i1;i++){ const n = beats[i].beatNo; U[n] = (U[n]||0) + (beats[i].durationFrac||1); }
+  const strikes = []; let acc = 0, D = 0; const seen = {};
+  for(let i=i0;i<=i1;i++){
+    const e = beats[i], A = e.aks || 4, ap = A/U[e.beatNo], len = (e.durationFrac||1)*ap;
+    if(!seen[e.beatNo]){ seen[e.beatNo] = 1; D += A; }
+    strikes.push({s:acc, len}); acc += len;
+  }
+  return {strikes, D, k:idx-i0, n:i1-i0+1};
+}
+// one picture for one window: returns the frame name. u = 0..1 progress through this strike's own time
+function talaHandChoose(beats, idx, u, winSec){ return talaHandChooseI(beats, idx, u, winSec); }
+// the illustrated hand: every touch on the left palm lands on the beat, stays down for a while, and lifts late (clap, finger count, single and multi-strike waves)
+function talaHandHold(t){ t = Math.max(0,Math.min(1,t)); return t<.34 ? 1-Math.pow(t/.34,2.2) : t<.66 ? 0 : talaSS((t-.66)/.34); }
+function talaHandPre(beats, idx, winSec){
+  if(!(winSec>0)) return 0;
+  const b = beats[idx]; if(b.gesture!=='wave') return 0;
+  const grp = talaHandGroup(beats, idx); if(grp.k!==0 || grp.n<2) return 0;
+  const prv = beats[(idx+beats.length-1)%beats.length]; if(prv.gesture==='wave' || (prv.sub||0)<((prv.subCount||1)-1)) return 0;
+  const ak = winSec/grp.strikes[0].len, Tn = .34*grp.strikes[0].len*ak;
+  const winPrev = winSec*((prv.durationFrac||1)/(b.durationFrac||1));
+  const pre = Math.min(.18-Tn, .4*winPrev);
+  return pre>.02 ? pre : 0;
+}
+function talaHandChooseI(beats, idx, u, winSec){   // winSec: the real length of this strike in seconds, so that a slow tala does not slow the turn down to a slide show
+  const b = beats[idx], g = b.gesture, nxt = beats[(idx+1)%beats.length], prv = beats[(idx+beats.length-1)%beats.length].gesture;
+  u = Math.max(0, Math.min(1, u));
+  const H = TALA_HAND_COUNTS;
+  const hf = h=>Math.round(Math.max(0,Math.min(1,h))*(H.h-1));
+  // clap to finger and finger to clap: the fingers open (or close) in three small steps while the hand is still up
+  const opn = u<.083 ? Math.min(H.s-1, Math.floor(u/.083*H.s)) : -1;
+  const WU = n=>'wu_'+talaPad(Math.round(talaSS(n)*(H.wu-1)));
+  const preS = (g!=='wave' && (b.sub||0)>=((b.subCount||1)-1)) ? talaHandPre(beats, (idx+1)%beats.length, winSec>0 ? winSec*((nxt.durationFrac||1)/(b.durationFrac||1)) : 0) : 0;
+  let hv = x=>talaHandHold(x);
+  const preU = preS>0 ? Math.min(.5, preS/winSec) : 0;          // the last part of this window already turns the hand up for the wave that follows
+  if(preU>0) hv = x=>talaHandHold(x<.34 ? x : Math.min(1,.34+(x-.34)*.66/Math.max(.05,.66-preU)));   // the fall stays on the beat; the hold and the lift are squeezed to leave room for the turn
+  if(preU>0) hv = x=>talaHandHold(x<.34 ? x : Math.min(1,.34+(x-.34)*.66/Math.max(.05,.66-preU)));   // the fall stays on the beat; the hold and the lift are squeezed to leave room for the turn
+  if(g==='clap'){
+    if(opn>=0 && prv!=='clap' && prv!=='wave') return 's_'+prv+'_'+talaPad(H.s-1-opn);
+    const lastWin = (b.sub||0)>=((b.subCount||1)-1);
+    if(preU>0 && u>1-preU) return WU((u-(1-preU))/preU);
+    const stay = nxt.gesture==='wave' && lastWin && u>.34;      // a clap that is followed by a wave falls and stays down
+    return 'h_'+talaPad(hf(stay ? 0 : hv(u)));
+  }
+  if(g!=='wave' && opn>=0 && prv==='clap') return 's_'+g+'_'+talaPad(opn);
+  if(g!=='wave' && preU>0 && u>1-preU) return WU((u-(1-preU))/preU);
+  if(g!=='wave') return 'g_'+g+'_'+talaPad(Math.round(Math.max(0,Math.min(1,hv(u)))*(H.g-1)));
+  const WD = r=>'wd_'+talaPad(Math.round(talaSS(1-r)*(H.wd-1)));
+  const PB = x=>'pb_'+talaPad(Math.round(Math.max(0,Math.min(1,x))*(H.pb-1)));
+  const grp = talaHandGroup(beats, idx);
+  if(grp.n<2){                                                  // a single wave: turn up, come down onto the left palm on the beat, stay there, lift, turn back raised
+    const A = .2, TD = .34, HOLD = .7, B = .82;
+    if(u<A) return WU(u/A);
+    if(u<TD) return PB(talaSS((u-A)/(TD-A)));
+    if(u<HOLD) return 'pb_'+talaPad(H.pb-1);
+    if(u<B) return PB(1-talaSS((u-HOLD)/(B-HOLD)));
+    return WD((u-B)/(1-B));
+  }
+  // a wave of several strikes: turn up first, then touch the left palm once per strike, then turn back (all pictures, never slower than the times below)
+  const me = grp.strikes[grp.k], pos = me.s + u*me.len;         // aksharas from the start of the beat
+  const ak = winSec>0 ? winSec/me.len : .25;                   // seconds in one akshara
+  const early = talaHandPre(beats, idx, winSec)>0;
+  const TURN = early ? 0 : .72*.34*grp.strikes[0].len;          // nearly the whole way to the first touch; the last part is the palm coming down
+  const DESC = Math.min(.48, .3/ak), LIFT = Math.min(.2, .2/ak), RET = Math.min(1, .42/ak);
+  if(pos<TURN) return WU(pos/TURN);   // (with an early turn the hand starts palm up, raised)
+  // between two touches the palm rises as far above the resting height as the clap rises above its touch (pq_ pictures), holds and lifts like the clap: hold to .66 of the strike, up by its end
+  const PR = 6, TOPX = -.79;
+  const PBX = x=>{ if(x>=0) return PB(x); const r = Math.min(1,-x/-TOPX), k = Math.round((1-r)*PR); return k>=PR ? 'pb_00' : 'pq_'+talaPad(k); };
+  let prevEnd = TURN, top = 0;
+  for(let j=0;j<grp.n;j++){
+    const st = grp.strikes[j], T = st.s+.34*st.len, last = (j===grp.n-1), ds = Math.max(prevEnd, T-DESC), Hd = last ? T+Math.min(1,.45*st.len) : st.s+.66*st.len;
+    if(pos<ds) return top<0 ? 'pq_00' : 'pb_00';                  // palm up, raised, waiting for the next touch
+    if(pos<T) return PBX(top+(1-top)*talaSS((pos-ds)/Math.max(.001,T-ds)));          // down to touch
+    if(pos<Hd) return 'pb_'+talaPad(H.pb-1);                                        // touching
+    if(last){
+      const le = Hd+LIFT;
+      if(pos<le) return PB(1-talaSS((pos-Hd)/LIFT));                                // lifts back to the resting height
+      const rs = Math.max(le, grp.D-RET);
+      if(pos<rs) return 'pb_00';
+      return WD((pos-rs)/Math.max(.001,grp.D-rs));
+    }
+    const ls = grp.strikes[j+1].s;
+    if(pos<ls) return PBX(1+(TOPX-1)*talaSS((pos-Hd)/Math.max(.001,ls-Hd)));        // lifts, like the clap, up to the start of the next strike
+    prevEnd = ls; top = TOPX;
+  }
+  return 'pb_00';
+}
+// draws one picture on a canvas (w x h); if the picture belongs to another group than the last one it fades in over the first part of the window
+let talaHandStripC = null;
+function talaHandDraw(ctx, w, h, key, prevKey, u, fadeOn, gl){
+  const F = talaHandFrames; if(!F) return key;
+  let im = F[key];
+  if(!im){                                                      // a picture that is not here (yet): show the nearest one of the same set instead of freezing the hand
+    const g0 = key.replace(/_\d+$/,''), n0 = +key.slice(key.lastIndexOf('_')+1); let best = null, bd = 1e9;
+    for(const k in F){ if(k.replace(/_\d+$/,'')!==g0) continue; const d = Math.abs(+k.slice(k.lastIndexOf('_')+1)-n0); if(d<bd){ bd = d; best = k; } }
+    if(!best) return prevKey; im = F[best];   // nothing of this set yet: leave the last picture and look again on the next refresh
+  }
+  const grp = k=>k.replace(/_\d+$/,'');
+  const sc = Math.max(w/TALA_HAND_W, h/TALA_HAND_H), dw = TALA_HAND_W*sc, dh = TALA_HAND_H*sc, dx = (w-dw)/2, dy = dh*.05;   // the illustrated hand sits a little lower so its raised fingertips never touch the top of the circle
+  ctx.globalAlpha = 1; ctx.fillStyle = talaHandBgCol(); ctx.fillRect(0,0,w,h);
+  const fade = 1;
+  talaHandFading = fade<1;                                       // while a new set fades in the loop must keep redrawing
+  if(fade<1) ctx.drawImage(F[prevKey], dx, dy, dw, dh);
+  ctx.globalAlpha = fade; ctx.drawImage(im, dx, dy, dw, dh);
+  if(dy>0){                                                    // the strip left above is the picture's own top two rows, copied to a small canvas of their own first (stretching them straight from the picture let the fingertip row bleed up as a thin streak)
+    const sc2 = talaHandStripC || (talaHandStripC = document.createElement('canvas')); if(sc2._k!==key){ sc2._k = key; sc2.width = im.width; sc2.height = 2; const sx = sc2.getContext('2d'); sx.imageSmoothingEnabled = false; sx.drawImage(im, 0, 0, im.width, 2, 0, 0, im.width, 2); }
+    const sm0 = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false; ctx.drawImage(sc2, 0, 0, sc2.width, 2, dx, 0, dw, dy+1); ctx.imageSmoothingEnabled = sm0; }
+  ctx.globalAlpha = 1;
+  if(gl>0 && key.charAt(0)==='g') talaHandMark(ctx, key, gl, dx, dy, dw, dh);
+  else if(gl>0 && key.charAt(0)==='g'){ const m = talaHandMasks[key]; if(m){ ctx.globalAlpha = Math.min(1, TALA_FINGER_GLOW*1.4*gl); ctx.drawImage(talaHandHaloOf(key, m), dx, dy, dw, dh); ctx.globalAlpha = TALA_FINGER_GLOW*gl; ctx.drawImage(talaHandTint(m), dx, dy, dw, dh); ctx.globalAlpha = 1; } }   // the finger deepens in colour on its tick
+  return key;
+}
+
+// ---- finger marking of the illustrated hand: henna tint (multiply, so the skin lines stay visible), a soft glow and a soft thin outline, all amber, only outside/around the counted finger ----
+// Everything is made once per finger picture at the size of its mask, then kept at half that size (it is soft). Sizes are for a 1024 px wide picture, scaled.
+let talaHandMarks = {}, talaHandMarkQ = [], talaHandMarkT = 0;
+function talaMkMax(a, w, h, r){ if(r<1) return a.slice(); const t = new Float32Array(a.length), o = new Float32Array(a.length);
+  for(let y=0;y<h;y++){ const row = y*w; for(let x=0;x<w;x++){ let m = 0; const x0 = Math.max(0,x-r), x1 = Math.min(w-1,x+r); for(let k=x0;k<=x1;k++){ const v = a[row+k]; if(v>m) m = v; } t[row+x] = m; } }
+  for(let x=0;x<w;x++){ for(let y=0;y<h;y++){ let m = 0; const y0 = Math.max(0,y-r), y1 = Math.min(h-1,y+r); for(let k=y0;k<=y1;k++){ const v = t[k*w+x]; if(v>m) m = v; } o[y*w+x] = m; } }
+  return o; }
+function talaMkMin(a, w, h, r){ const b = new Float32Array(a.length); for(let i=0;i<a.length;i++) b[i] = 1-a[i]; const m = talaMkMax(b, w, h, r); for(let i=0;i<m.length;i++) m[i] = 1-m[i]; return m; }
+function talaMkBlur(a, w, h, sig){ if(sig<.4) return a.slice(); const bw = Math.max(1, Math.round(Math.sqrt(12*sig*sig/3+1))), r = Math.floor(bw/2); let s = a.slice(); const t = new Float32Array(a.length);
+  for(let p=0;p<3;p++){
+    for(let y=0;y<h;y++){ let acc = 0; const row = y*w; for(let x=-r;x<=r;x++) acc += s[row+Math.min(w-1,Math.max(0,x))]; for(let x=0;x<w;x++){ t[row+x] = acc/(2*r+1); acc += s[row+Math.min(w-1,x+r+1)]-s[row+Math.max(0,x-r)]; } }
+    for(let x=0;x<w;x++){ let acc = 0; for(let y=-r;y<=r;y++) acc += t[Math.min(h-1,Math.max(0,y))*w+x]; for(let y=0;y<h;y++){ s[y*w+x] = acc/(2*r+1); acc += t[Math.min(h-1,y+r+1)*w+x]-t[Math.max(0,y-r)*w+x]; } }
+  }
+  return s; }
+// made in small steps (each a few milliseconds) so that playing never waits for it; talaHandMarkOf does all steps at once
+function talaHandMarkSteps(key){
+  const m = talaHandMasks[key]; if(!m || !m.naturalWidth) return null;
+  const w = m.naturalWidth, h = m.naturalHeight, u = w/1024, S = {};
+  return [
+    ()=>{ const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', {willReadFrequently:true}); x.drawImage(m, 0, 0); S.c = c;
+      const px = x.getImageData(0, 0, w, h).data, M = new Float32Array(w*h); for(let i=0;i<M.length;i++) M[i] = px[i*4+3]/255; S.M = M;
+      let yb = 0; for(let i=M.length-1;i>=0;i--) if(M[i]>.25){ yb = Math.floor(i/w); break; } S.yb = yb; },
+    ()=>{ S.g1 = talaMkMax(S.M, w, h, Math.round(4*u)); },                                                // grown 9 px
+    ()=>{ const gl = talaMkBlur(S.g1, w, h, 9*u/2); for(let i=0;i<gl.length;i++) gl[i] *= 1-S.M[i]; S.gl = gl; S.g1 = null; },   // blurred 9 px, kept outside the finger
+    ()=>{ S.mx = talaMkMax(S.M, w, h, Math.round(5.5*u)); },                                              // grown 11 px
+    ()=>{ const mn = talaMkMin(S.M, w, h, Math.max(1,Math.round(1.5*u))), ol = new Float32Array(S.M.length); for(let i=0;i<ol.length;i++) ol[i] = Math.max(0, S.mx[i]-mn[i]); S.ol = ol; S.mx = null; },   // minus shrunk 3 px
+    ()=>{ S.sf = talaMkBlur(S.ol, w, h, 3.2*u/2); S.ol = null; },
+    ()=>{ const fd = .07*h, out = S.c.getContext('2d'), d = out.createImageData(w, h), gl = S.gl, sf = S.sf;
+      for(let y=0;y<h;y++){ const k = Math.max(0, Math.min(1, (S.yb-y)/fd)); for(let xx=0;xx<w;xx++){ const i = y*w+xx, g = gl[i]*k, l = Math.min(1, sf[i]*1.7)*k*.75, a = 1-(1-g)*(1-l);   // glow and soft outline in one layer; both fade out towards the base of the finger
+        d.data[i*4] = 242; d.data[i*4+1] = 169; d.data[i*4+2] = 0; d.data[i*4+3] = Math.max(0, Math.min(255, a*255)); } }
+      out.putImageData(d, 0, 0);
+      const sm = document.createElement('canvas'); sm.width = Math.round(w/2); sm.height = Math.round(h/2); sm.getContext('2d').drawImage(S.c, 0, 0, sm.width, sm.height);
+      talaHandMarks[key] = sm; }
+  ];
+}
+function talaHandMarkOf(key){
+  if(talaHandMarks[key]) return talaHandMarks[key];
+  const st = talaHandMarkSteps(key); if(!st) return null; st.forEach(f=>f()); return talaHandMarks[key] || null;
+}
+let talaHandTintC2 = null;
+function talaHandTintHenna(m){
+  if(!talaHandTintC2) talaHandTintC2 = document.createElement('canvas');
+  const c = talaHandTintC2; if(c.width!==m.width || c.height!==m.height){ c.width = m.width; c.height = m.height; }
+  const x = c.getContext('2d'); x.globalCompositeOperation = 'copy'; x.drawImage(m, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#D45D2B'; x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = 'source-over';
+  return c;
+}
+function talaHandMark(ctx, key, gl, dx, dy, dw, dh){
+  const m = talaHandMasks[key]; if(!m) return;
+  const L = talaHandMarks[key] || null; if(!L){ talaHandMarkQ = talaHandMarkQ.filter(q=>q!==key); talaHandMarkQ.unshift(key); talaHandMarkWarm(key); }   // a picture being drawn goes first
+  ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = Math.min(1, TALA_FINGER_GLOW*1.35*gl); ctx.drawImage(talaHandTintHenna(m), dx, dy, dw, dh);   // henna tint
+  ctx.globalCompositeOperation = 'source-over';
+  if(L){ ctx.globalAlpha = Math.min(1, TALA_FINGER_GLOW*1.4*gl); ctx.drawImage(L, dx, dy, dw, dh); }
+  ctx.globalAlpha = 1;
+}
+// made in the background, a small step at a time, so playing never waits for it
+let talaHandMarkJob = null;
+function talaHandMarkWarm(k){
+  if(talaHandMarks[k]) return; if(!talaHandMarkQ.includes(k)) talaHandMarkQ.push(k);
+  if(talaHandMarkT) return;
+  const step = ()=>{ talaHandMarkT = 0;
+    try{
+      if(!talaHandMarkJob){ let k2; while((k2 = talaHandMarkQ.shift())){ if(talaHandMasks[k2] && !talaHandMarks[k2]){ const st = talaHandMarkSteps(k2); if(st){ talaHandMarkJob = {k:k2, st, i:0}; break; } } } }
+      if(talaHandMarkJob){ const j = talaHandMarkJob; if(!talaHandMasks[j.k]) talaHandMarkJob = null; else { j.st[j.i++](); if(j.i>=j.st.length) talaHandMarkJob = null; } }
+    }catch(e){ talaHandMarkJob = null; dbgCatch('talaHandMark', e); }
+    if(talaHandMarkJob || talaHandMarkQ.length) talaHandMarkT = setTimeout(step, 8);
+  };
+  talaHandMarkT = setTimeout(step, 60);
+}
+// ---- the touch lands on the sound ----
+// A clap, a finger or a wave touches at a fixed point of its picture window (34%; 25% for a single wave's turn), so each window starts a little EARLY (its lead)
+// and that touch falls exactly on the tick. The part before the touch is stretched over the lead, the rest over what is left until the next window starts.
+const TALA_FINGER_GLOW = .45;           // how strongly the finger deepens in colour on its tick (0 = off, 1 = full)
+function talaHandTouchU(beats, idx){ return .34; }
+function talaHandLead(e){ return Math.max(.001, Math.min(.34*(e.pd||e.d), .45)); }   // depends only on the window BEFORE (known already), so a window's end never moves when the next one arrives
+// arr: windows {beats, idx, t (the sound, in seconds), d, pd (the previous window's length)}; th: the hand's own time. Returns the window, how far through its picture, and the finger glow.
+function talaHandFingerGl(u){ return talaSS((u-.14)/.2)*(1-talaSS((u-.66)/.26)); }   // illustrated hand: the finger marking fades in as the finger lands, stays while it rests and fades out as it lifts
+function talaHandPick(arr, i, th){ const r = talaHandPickBase(arr, i, th); r.gl = r.wait ? 0 : talaHandFingerGl(r.u); return r; }
+function talaHandPickBase(arr, i, th){
+  if(!arr.length) return {i:0, u:0, gl:0, wait:true};
+  while(i+1<arr.length && arr[i+1].t - talaHandLead(arr[i+1]) <= th) i++;
+  const e = arr[i], lead = talaHandLead(e), st = e.t - lead, tu = talaHandTouchU(e.beats, e.idx);
+  const near = Math.min(Math.abs(th-e.t), i+1<arr.length ? Math.abs(th-arr[i+1].t) : 9), gl = Math.max(0, 1-near/.16);
+  if(th<st) return {i, u:0, gl, wait:true};
+  if(th<e.t) return {i, u:tu*(th-st)/lead, gl, wait:false};
+  const nx = i+1<arr.length ? arr[i+1].t - talaHandLead(arr[i+1]) : e.t + e.d - Math.min(.34*e.d, .45);
+  return {i, u:tu+(1-tu)*(th-e.t)/Math.max(.001, nx-e.t), gl, wait:false};
+}
+// Settings: sound and picture sync. Auto uses the delay the phone reports for its sound output; or a number of milliseconds (+ = the picture later).
+function talaSyncGet(){ const v = lsGet('tala_sync','auto'); return v==='auto' ? {auto:true, ms:0} : {auto:false, ms:Math.max(-300, Math.min(300, Math.round(+v||0)))}; }
+function talaSyncSet(v){ lsSet('tala_sync', v); }
+function talaAutoSyncMs(){ const l = (typeof talaCtx!=='undefined' && talaCtx) ? +talaCtx.outputLatency : 0; return (l>0 && l<.5) ? Math.round(l*100)*10 : 0; }
+function talaHandSyncSec(){ const s = talaSyncGet(); return (s.auto ? talaAutoSyncMs() : s.ms)/1000; }
+let talaHandMasks = {}, talaHandTC = null;     // finger shapes (pictures m_<finger>_NN.png) used to deepen the colour of the finger on its tick
+function talaHandTint(m){
+  if(!talaHandTC) talaHandTC = document.createElement('canvas');
+  const c = talaHandTC; if(c.width!==m.width || c.height!==m.height){ c.width = m.width; c.height = m.height; }
+  const x = c.getContext('2d'); x.globalCompositeOperation = 'copy'; x.drawImage(m, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#F2A900'; x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = 'source-over';
+  return c;
+}
+// the soft light around a counting finger: made once per finger picture, at half size (it is soft anyway), then reused
+let talaHandHalo = {};
+function talaHandHaloOf(key, m){
+  if(talaHandHalo[key]) return talaHandHalo[key];
+  const w = Math.round(m.width/2), h = Math.round(m.height/2), c = document.createElement('canvas'); c.width = w; c.height = h;
+  const t = document.createElement('canvas'); t.width = w; t.height = h; const tx = t.getContext('2d'); tx.drawImage(m, 0, 0, w, h); tx.globalCompositeOperation = 'source-in'; tx.fillStyle = '#F2A900'; tx.fillRect(0, 0, w, h);
+  const x = c.getContext('2d'); x.shadowColor = '#F2A900'; x.shadowBlur = 16; x.shadowOffsetX = w; x.drawImage(t, -w, 0); x.drawImage(t, -w, 0);
+  return (talaHandHalo[key] = c);
+}
+// ---- live hand (Tala tab): the scheduler queues each window with its time on the audio clock; the hand reads that clock every frame ----
+let talaHandQ = [], talaHandRaf = 0, talaHandCur = null;
+// The beat words and the lit box are set from the audio clock on every screen refresh (a timer is only the safety net), so they stay with the sound even when the phone is busy.
+let talaUiQ = [];
+function talaUiFlush(now){ if(!talaUiQ.length) return; const due = talaUiQ.filter(it=>it.t<=now); if(!due.length) return; talaUiQ = talaUiQ.filter(it=>it.t>now); due.forEach(it=>it.fn()); }
+let talaHandFading = false;   // the picture is only redrawn when it changes (or while fading, or every 250 ms as a safety), not on every screen refresh
+let talaHandLastD = 0;   // length of the window pushed last (a window's start is brought forward by up to half of the one before it)
+function talaHandBuild(cv){
+  const c = cv || $('#talaHandCanvas'); if(!c || c.dataset.built) return; c.dataset.built = '1';
+  c.innerHTML = '<canvas width="'+TALA_HAND_W+'" height="'+TALA_HAND_H+'"></canvas>';
+  talaHandLoad().then(()=>talaHandRest(c));
+}
+function talaHandCtx(cv){ const c = (cv || $('#talaHandCanvas')); const k = c && c.querySelector('canvas'); return k ? k.getContext('2d') : null; }
+// 18 pictures of the turning hand were redrawn on 24 Dec 2026 (melted or double fingers); a new file name so that phones do not keep the old ones
+function talaHandSrc(k){ return talaHandDir()+k+'.webp'; }
+function talaHandRest(cv){ const c = cv || $('#talaHandCanvas'), x = talaHandCtx(c); if(!x) return; c._lk = talaHandDraw(x, TALA_HAND_W, TALA_HAND_H, 'h_00', null, 1, false); }
+function talaHandPush(beats, idx, whenSec, durSec){ talaHandEnsure(beats); talaHandQ.push({beats, idx, t:whenSec, d:Math.max(.02,durSec), pd:talaHandLastD}); talaHandLastD = Math.max(.02,durSec); if(!talaHandRaf) talaHandRaf = requestAnimationFrame(talaHandLoop); }
+function talaHandLoop(){
+  talaHandRaf = 0;
+  if(!talaPlaying || !talaCtx){ return; }
+  const now = talaCtx.currentTime, th = now - talaHandSyncSec();
+  talaUiFlush(now);
+  const r = talaHandPick(talaHandQ, 0, th);
+  if(r.i>0) talaHandQ.splice(0, r.i);
+  const e = talaHandQ[0];
+  if(e && !r.wait){
+    const c = $('#talaHandCanvas'), key = talaHandChoose(e.beats, e.idx, r.u, e.d), x = talaHandCtx(c), gl = key.charAt(0)==='g' ? r.gl : 0;
+    talaHandCur = e;
+    if(x && c && (key!==c._lk || talaHandFading || gl>0 || c._lgl>0 || now-(c._ld||0)>.25)){ c._ld = now; c._lgl = gl; c._lk = talaHandDraw(x, TALA_HAND_W, TALA_HAND_H, key, c._lk, Math.min(1,r.u), true, gl); }
+  }
+  talaHandRaf = requestAnimationFrame(talaHandLoop);
+}
+function talaHandReset(){ talaHandQ = []; talaHandLastD = 0; talaHandCur = null; if(talaHandRaf){ cancelAnimationFrame(talaHandRaf); talaHandRaf = 0; } talaHandRest(); }
+/* ---- from the app, lines 6300-6331 ---- */
+let talaKeepaliveEl = null, talaKeepaliveUrl = null;
+function talaStartKeepalive(){
+  if(talaKeepaliveEl) return; // already running
+  // Generate a 1-second near-inaudible WAV in memory — a very quiet 1Hz tone rather than true
+  // silence, because iOS Safari detects silent audio and may not keep the audio session alive
+  // for it. The 1Hz frequency is below human hearing range, and the amplitude is near-zero,
+  // so it's effectively inaudible but technically "playing audio" from the browser's perspective.
+  const sr=8000, dur=1, frames=sr*dur, ch=1, bps=2, blockAlign=ch*bps, dataSize=frames*blockAlign;
+  const buf = new ArrayBuffer(44+dataSize);
+  const v = new DataView(buf);
+  const ws = (o,s)=>{ for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i)); };
+  ws(0,'RIFF'); v.setUint32(4,36+dataSize,true); ws(8,'WAVE');
+  ws(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true);
+  v.setUint16(22,ch,true); v.setUint32(24,sr,true);
+  v.setUint32(28,sr*blockAlign,true); v.setUint16(32,blockAlign,true); v.setUint16(34,16,true);
+  ws(36,'data'); v.setUint32(40,dataSize,true);
+  // Write a very quiet 1Hz sine wave instead of silence
+  for(let i=0;i<frames;i++){
+    const sample = Math.sin(2*Math.PI*1*i/sr) * 50; // amplitude 50 out of 32767 — effectively inaudible
+    v.setInt16(44+i*2, sample, true);
+  }
+  const blob = new Blob([buf],{type:'audio/wav'});
+  talaKeepaliveUrl = URL.createObjectURL(blob);
+  talaKeepaliveEl = new Audio(talaKeepaliveUrl);
+  talaKeepaliveEl.loop = true;
+  talaKeepaliveEl.volume = 0.01; // near-silent, just enough to keep the audio session alive
+  talaKeepaliveEl.play().catch(()=>{});
+}
+function talaStopKeepalive(){
+  if(talaKeepaliveEl){ talaKeepaliveEl.pause(); talaKeepaliveEl.src=''; talaKeepaliveEl=null; }
+  if(talaKeepaliveUrl){ URL.revokeObjectURL(talaKeepaliveUrl); talaKeepaliveUrl=null; }
+}
+/* ===================== from here: this page's own code ===================== */
+const TALA_GESTURE_WORD = {clap:'Clap', wave:'Wave', little:'Little finger', ring:'Ring finger', middle:'Middle finger', index:'Index finger', thumb:'Thumb'};
+const TALA_GESTURE_SHORT = {clap:'Clap', wave:'Wave', little:'Little', ring:'Ring', middle:'Middle', index:'Index', thumb:'Thumb'};
+const TALA_OK = {type:['suladi','chapu'], chapu:['khanda','mishra','viloma'], jaati:['tishra','chatushra','khanda','mishra','sankeerna'],
+  nadai:['normal','tishra','khanda','mishra','sankeerna'], mukhi:['off','trimukhi','panchamukhi','saptamukhi'], anga:['laghu','dhruta','anudhruta']};
+const SA_LIST = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const SA_LABEL = {'C#':'C\u266F','D#':'D\u266F','F#':'F\u266F','G#':'G\u266F','A#':'A\u266F'};
+const BPM_MIN = 30, BPM_MAX = 400, CLICK_VOL = 0.6;
+function b64urlDecode(str){ str = str.replace(/-/g,'+').replace(/_/g,'/'); while(str.length % 4) str += '='; const bin = atob(str); return new TextDecoder().decode(Uint8Array.from(bin, c=>c.charCodeAt(0))); }
+// Reads a link made by the Tala practice link in the teacher's app. Anything that is not understood is ignored; nothing in a link can add or change anything but these few values.
+function parseOldLink(){
+  const m = /^#tala=([A-Za-z0-9_-]{1,6000})$/.exec(location.hash || '');
+  if(!m) throw new Error('no link');
+  const d = JSON.parse(b64urlDecode(m[1]));
+  if(!d || d.v!==1) throw new Error('version');
+  const pick = (v, list, def)=> list.includes(v) ? v : def;
+  const kal = v=> v===2 ? 2 : 1;
+  const name = String(d.n||'Tala').replace(/\s+/g,' ').trim().slice(0,60) || 'Tala';
+  const type = pick(d.t, TALA_OK.type, 'suladi'), nadai = pick(d.d, TALA_OK.nadai, 'normal'), kalai = kal(d.k);
+  const angas = (Array.isArray(d.a) ? d.a : []).slice(0, 40).filter(a=>Array.isArray(a) && TALA_OK.anga.includes(a[0]))
+    .map(a=>({type:a[0], kalai: a[1]==null ? kalai : kal(a[1]), nadai: a[2]==null ? nadai : pick(a[2], TALA_OK.nadai, nadai)}));
+  if(type==='suladi' && !angas.length) throw new Error('empty');
+  const bpm = Math.round(+d.b);
+  return {name, type, chapuPreset: pick(d.c, TALA_OK.chapu, 'khanda'), jaati: pick(d.j, TALA_OK.jaati, 'chatushra'), kalai, nadai,
+    dwiNadai: !!d.w, mukhi: pick(d.m, TALA_OK.mukhi, 'off'), angas,
+    bpm: isFinite(bpm) ? Math.max(BPM_MIN, Math.min(BPM_MAX, bpm)) : 80,
+    tick: d.s==='manjira' ? 'manjira' : 'classic',
+    tp: d.p===1, sa: pick(d.sa, SA_LIST, 'C'), tu: d.u==='ma' ? 'ma' : 'pa'};
+}
+const K_JAATI = {t:'tishra', c:'chatushra', k:'khanda', m:'mishra', s:'sankeerna'}, K_NADAI = {n:'normal', t:'tishra', k:'khanda', m:'mishra', s:'sankeerna'},
+  K_MUKHI = {o:'off', t:'trimukhi', p:'panchamukhi', s:'saptamukhi'}, K_ANGA = {l:'laghu', d:'dhruta', u:'anudhruta'}, K_CHAPU = {k:'khanda', m:'mishra', v:'viloma'};
+const cleanSa = s=>{ s = String(s||'').replace(/^([A-G])s$/, '$1#'); return SA_LIST.includes(s) ? s : ''; };
+const cleanBpm = v=>{ const b = Math.round(+v); return isFinite(b) && b>0 ? Math.max(BPM_MIN, Math.min(BPM_MAX, b)) : 80; };
+// Short links. A ready-made tala has its own page (adi.html, dhruva.html ...) and the link carries only: tempo, Sa, Pa or Ma, and the click (m = manjira).
+//   adi.html#80,Cs,pa,m        (Sa left empty = tanpura off)
+// Any other tala goes to tala.html and carries its whole pattern:
+//   tala.html#x,tempo,Sa,Pa|Ma,click,name,type,flags,angas
+function parseShortLink(raw){
+  const f = raw.split(','), pre = window.TALA_PRESET;
+  let base, i;
+  if(pre){ base = pre; i = 0; }
+  else {
+    if(f[0]!=='x') throw new Error('no link');
+    i = 1;
+    let name = 'Tala'; try{ name = decodeURIComponent((f[i+4]||'').replace(/\+/g,' ')); }catch(e){}
+    name = name.replace(/\s+/g,' ').trim().slice(0,60) || 'Tala';
+    const ty = f[i+5]||'s', fl = (f[i+6]||'c1n0o'), an = (f[i+7]||'');
+    const kalai = fl[1]==='2' ? 2 : 1, nadai = K_NADAI[fl[2]]||'normal';
+    const angas = []; for(let k=0; k+2<an.length && angas.length<40; k+=3){ const t = K_ANGA[an[k]]; if(!t) continue; angas.push({type:t, kalai: an[k+1]==='2' ? 2 : 1, nadai: K_NADAI[an[k+2]]||nadai}); }
+    const chapu = K_CHAPU[ty];
+    if(!chapu && !angas.length) throw new Error('empty');
+    base = {name, type: chapu ? 'chapu' : 'suladi', chapuPreset: chapu||'khanda', jaati: K_JAATI[fl[0]]||'chatushra', kalai, nadai, dwiNadai: fl[3]==='1', mukhi: K_MUKHI[fl[4]]||'off', angas: chapu ? [] : angas};
+  }
+  const sa = cleanSa(f[i+1]);
+  return Object.assign({}, base, {bpm: cleanBpm(f[i]), tick: f[i+3]==='m' ? 'manjira' : 'classic', tp: !!sa, sa: sa||'C', tu: f[i+2]==='ma' ? 'ma' : 'pa'});
+}
+function parseLink(){
+  const h = (location.hash||'').replace(/^#/, '');
+  if(/^tala=/.test(h)) return parseOldLink();
+  if(!/^[A-Za-z0-9,%+._-]{0,400}$/.test(h)) throw new Error('bad link');
+  if(!window.TALA_PRESET && !h) throw new Error('no link');
+  return parseShortLink(h);
+}
+function talaNameForState(cur){
+  const cap = x=>x.charAt(0).toUpperCase()+x.slice(1);
+  if(cur.type==='chapu') return ({khanda:'Khanda Chapu', mishra:'Mishra Chapu', viloma:'Viloma Chapu'})[cur.chapuPreset] || 'Chapu';
+  const types = (cur.angas||[]).map(a=>typeof a==='string' ? a : a.type);
+  const jaati = cur.jaati || 'chatushra', kalai = cur.kalai||1, nadai = cur.nadai||'normal';
+  const key = Object.keys(SULADI_TALA_PRESETS).find(k=>SULADI_TALA_PRESETS[k].angas.join()===types.join());
+  let name;
+  if(key){
+    name = SULADI_TALA_PRESETS[key].name.replace(/ Tala$/,'');
+    if(key==='triputa' && jaati==='chatushra') name = 'Adi';
+    else if(types.includes('laghu') && jaati!=='chatushra') name = cap(jaati)+' Jaati '+name;
+  } else name = types.join()==='anudhruta,dhruta' ? 'Rupakam' : talaAngaSymbolString(types);
+  if(cur.mukhi && cur.mukhi!=='off') name += ' ('+cap(cur.mukhi)+')';
+  else if(cur.dwiNadai) name += ' (Dwi Nadai)';
+  else { if(kalai===2) name += ' (Eradu Kalai)'; if(nadai!=='normal') name += ' ('+cap(nadai)+' Nadai)'; }
+  return name;
+}
+
+/* ---- tempo (same rule as the app: the slider is the BPM; some talas pack more aksharas into a beat) ---- */
+function talaTempoMs(){
+  const base = 60000 / (+$('#talaTempo').value);
+  const needsSpeedup = talaType==='chapu' || talaDwiNadai || talaMukhi!=='off' || talaNadai==='tishra' || talaNadai==='khanda' || talaNadai==='mishra';
+  return needsSpeedup ? base/TALA_SPEEDUP_MULTIPLIER : base;
+}
+function setBpm(v){
+  v = Math.round(+v); if(!isFinite(v)) return;
+  v = Math.max(BPM_MIN, Math.min(BPM_MAX, v));
+  $('#talaTempo').value = v;
+  const inp = $('#bpmIn'); if(document.activeElement!==inp) inp.value = v;
+}
+/* ---- the click ---- */
+function talaPlayTick(ctx, when, gesture, vol){
+  if(talaTickSound==='manjira' && talaManjiraBackhandBuf && talaManjiraOtherBuf){
+    const clap = gesture==='clap';
+    return talaManjiraPlay(ctx, clap ? talaManjiraBackhandBuf : talaManjiraOtherBuf, vol*(clap ? 0.85 : 0.42), when, null);
+  }
+  return talaClassicPlay(ctx, when, gesture, vol, null);
+}
+function talaClickSound(gesture, when){
+  if(!talaCtx) talaCtx = getSharedAudioCtx();
+  talaPlayTick(talaCtx, when && when>talaCtx.currentTime ? when : talaCtx.currentTime, gesture, CLICK_VOL);
+}
+function talaCountClick(when){
+  const ctx = talaCtx, vol = Math.max(0.15, CLICK_VOL) * 0.8;
+  const o = ctx.createOscillator(), h = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'sine'; o.frequency.value = 1800; h.type = 'sine'; h.frequency.value = 4900;
+  g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(vol, when+0.002); g.gain.exponentialRampToValueAtTime(0.001, when+0.1);
+  o.connect(g); h.connect(g); g.connect(ctx.destination);
+  o.start(when); h.start(when); o.stop(when+0.12); h.stop(when+0.12); talaVoiceAdd(o, when); talaVoiceAdd(h, when);
+}
+
+/* ---- screen wake lock ---- */
+let wakeLock = null, wakeWanted = false;
+async function wakeRequest(){ if(wakeLock || !wakeWanted || !('wakeLock' in navigator)) return; try{ wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', ()=>{ wakeLock = null; }); }catch(e){} }
+function wakeRelease(){ if(wakeLock){ wakeLock.release().catch(()=>{}); wakeLock = null; } }
+
+/* ---- tanpura: the studio recordings, each cut at its loop point and repeated by the audio hardware itself ---- */
+const TP_LOOP_VER = 1, TP_STUDIO_LEVEL = 1.26, TP_VOL = 0.7;
+let tpManifest = null, tpBus = null, tpVoice = null, tpBufs = {}, tpLoading = {}, tpOn = false, tpSa = 'C', tpTu = 'pa', tpGen = 0;
+function tpLoopInfoValid(info, raw){ return !!(info && info.v===TP_LOOP_VER && info.l>1 && info.x>0 && (info.s+info.l+info.x) <= raw.duration+0.02); }
+// the end of the loop is blended (equal power) with the stretch that follows it, so the repeat flows exactly as the recording itself carried on
+function tpBuildStudioLoop(ctx, raw, info){
+  const sr = raw.sampleRate;
+  let S0 = Math.round(info.s*sr), L = Math.round(info.l*sr), X = Math.round(info.x*sr);
+  if(S0+L+X > raw.length){ S0 = Math.max(0, raw.length-L-X); }
+  if(S0+L+X > raw.length){ X = Math.max(1, raw.length-S0-L); }
+  const out = ctx.createBuffer(raw.numberOfChannels, L, sr);
+  for(let ch=0; ch<raw.numberOfChannels; ch++){
+    const src = raw.getChannelData(ch), dst = out.getChannelData(ch);
+    for(let i=0;i<L;i++){
+      if(i < X){ const t = i/X; dst[i] = src[S0+i]*Math.sin(t*Math.PI/2) + src[S0+L+i]*Math.cos(t*Math.PI/2); }
+      else dst[i] = src[S0+i];
+    }
+  }
+  return out;
+}
+function tpEqCurve(from, to){
+  const c = new Float32Array(48);
+  for(let i=0;i<c.length;i++){ const x=i/(c.length-1); c[i] = to>=from ? from+(to-from)*Math.sin(x*Math.PI/2) : to+(from-to)*Math.cos(x*Math.PI/2); }
+  return c;
+}
+function tpApplyVol(instant){
+  if(!tpBus) return; const v = (+$('#tpVol').value)/100, val = v*v*TP_STUDIO_LEVEL, now = talaCtx.currentTime;   // squared, like the app: even to the ear
+  tpBus.gain.cancelScheduledValues(now); if(instant) tpBus.gain.setValueAtTime(val, now); else { tpBus.gain.setValueAtTime(tpBus.gain.value, now); tpBus.gain.setTargetAtTime(val, now, 0.04); }
+}
+function tpMsg(t){ const m = $('#tpMsg'); m.textContent = t||''; m.hidden = !t; }
+function tpGraph(){
+  if(tpBus) return;
+  const ctx = talaCtx || (talaCtx = getSharedAudioCtx());
+  const safety = ctx.createWaveShaper();
+  const n = 4096, curve = new Float32Array(n), ceiling = 0.92;
+  for(let i=0;i<n;i++){ const x=(i/(n-1))*2-1, ax=Math.abs(x); curve[i] = ax<=ceiling ? x : Math.sign(x)*(ceiling+(1-ceiling)*Math.tanh((ax-ceiling)/(1-ceiling))); }
+  safety.curve = curve; safety.oversample = '2x';
+  tpBus = ctx.createGain(); tpApplyVol(true);
+  tpBus.connect(safety); safety.connect(ctx.destination);
+}
+async function tpLoad(sa, tu){
+  const key = sa+'_'+tu;
+  if(tpBufs[key]) return tpBufs[key];
+  if(tpLoading[key]) return tpLoading[key];
+  const ctx = talaCtx || (talaCtx = getSharedAudioCtx());
+  tpLoading[key] = (async()=>{
+    try{
+      if(!tpManifest) tpManifest = await (await fetch('audio/manifest.json')).json();
+      const e = tpManifest.loops[key]; if(!e) return null;
+      const raw = await decodeAudioCompat(ctx, await (await fetch('audio/'+e.file)).arrayBuffer());
+      if(!tpLoopInfoValid(e.loop, raw)) return null;
+      return (tpBufs[key] = tpBuildStudioLoop(ctx, raw, e.loop));
+    }catch(e){ return null; }
+    finally{ delete tpLoading[key]; }
+  })();
+  return tpLoading[key];
+}
+function tpFadeOut(v, sec){
+  if(!v) return; const ctx = talaCtx, t = ctx.currentTime, f = Math.max(0.05, sec);
+  try{ v.gain.gain.cancelScheduledValues(t); v.gain.gain.setValueAtTime(v.gain.gain.value, t); v.gain.gain.setValueCurveAtTime(tpEqCurve(v.gain.gain.value, 0), t, f); }catch(e){}
+  try{ v.src.stop(t+f+0.1); }catch(e){}
+  setTimeout(()=>{ try{ v.gain.disconnect(); }catch(e){} }, (f+0.3)*1000);
+}
+// makes what is playing match what is wanted: on while the tala runs and the tanpura is on, the chosen Sa and Pa / Ma
+async function tpSync(){
+  const gen = ++tpGen;
+  const want = tpOn && talaPlaying && !talaPaused;
+  const key = tpSa+'_'+tpTu;
+  if(!want){ if(tpVoice){ const v = tpVoice; tpVoice = null; tpFadeOut(v, 0.4); } return; }
+  if(tpVoice && tpVoice.key===key) return;
+  tpGraph();
+  if(!tpBufs[key]) tpMsg('Loading the tanpura\u2026');
+  const buf = await tpLoad(tpSa, tpTu);
+  if(gen!==tpGen) return;                  // something newer was asked for meanwhile
+  if(!buf){ tpMsg('The tanpura could not be loaded. Check the internet connection and try again.'); return; }
+  tpMsg('');
+  const ctx = talaCtx, src = ctx.createBufferSource();
+  src.buffer = buf; src.loop = true;
+  const g = ctx.createGain(); g.gain.value = 0; src.connect(g); g.connect(tpBus);
+  const t = ctx.currentTime + 0.03;
+  src.start(t); g.gain.setValueCurveAtTime(tpEqCurve(0,1), t, 0.7);
+  const old = tpVoice; tpVoice = {key, src, gain:g};
+  tpFadeOut(old, 0.7);
+}
+
+/* ---- playing: the beats are set on the audio clock a little ahead, so the tempo cannot drift and a busy phone cannot make a gap ---- */
+let talaPaused = false, talaShownIdx = 0, talaCountInDue = true, countIn = true;
+const TALA_LOOKAHEAD = 0.5, TALA_LOOK_HIDDEN = 6, TALA_SCHED_CHECK_MS = 25;
+let talaNextBeatTime = 0, talaSchedTimer = null, talaRunId = 0;
+let strip = {boxes:[], angas:[], beats:[]};
+function showBeat(beat, idx){
+  const beats = strip.beats, total = talaBeatCount(beats);
+  strip.boxes.forEach((b,i)=>b.classList.toggle('cur', i===beat.beatNo));
+  strip.angas.forEach((a,i)=>a.classList.toggle('cur', i===beat.angaIdx));
+  $('#beatLabel').textContent = 'Beat '+(beat.beatNo+1)+' of '+total+' \u00b7 '+(TALA_GESTURE_WORD[beat.gesture]||beat.gesture);
+  fsShow(beat);
+  talaShownIdx = idx;
+}
+function clearBeat(text){
+  strip.boxes.forEach(b=>b.classList.remove('cur')); strip.angas.forEach(a=>a.classList.remove('cur'));
+  $('#beatLabel').textContent = text;
+  fsShow(null);
+}
+function talaScheduler(){
+  const beats = talaCurrentBeats(); if(!beats.length) return;
+  const beatSec = talaTempoMs()/1000;
+  const look = document.hidden ? TALA_LOOK_HIDDEN : TALA_LOOKAHEAD;
+  while(talaNextBeatTime < talaCtx.currentTime + look){
+    if(talaBeatIdx>=beats.length) talaBeatIdx = 0;
+    const idx = talaBeatIdx, beat = beats[idx], when = talaNextBeatTime, run = talaRunId;
+    const dur = beatSec*(beat.durationFrac||1);
+    talaClickSound(beat.gesture, when);
+    talaHandPush(beats, idx, when, dur);
+    const item = {t:when, done:false};
+    item.fn = ()=>{ if(item.done) return; item.done = true; if(!talaPlaying || talaPaused || run!==talaRunId) return; showBeat(beat, idx); };
+    talaUiQ.push(item);
+    setTimeout(item.fn, Math.max(0,(when-talaCtx.currentTime)*1000)+80);
+    talaBeatIdx = (idx+1)%beats.length;
+    talaNextBeatTime += dur;
+  }
+}
+function countShow(n){ const el = $('#countNum'); if(n>=1){ el.textContent = String(n); el.hidden = false; } else el.hidden = true; }
+function talaCountInRoll(){
+  const run = talaRunId;
+  for(let k=0;k<3;k++){
+    const when = talaNextBeatTime + k, n = 3-k;
+    talaCountClick(when);
+    setTimeout(()=>{ if(!talaPlaying || talaPaused || run!==talaRunId) return; countShow(n); $('#beatLabel').textContent = 'Count-in'; }, Math.max(0,(when-talaCtx.currentTime)*1000)+80);
+  }
+  setTimeout(()=>{ if(run===talaRunId) countShow(0); }, Math.max(0,(talaNextBeatTime+3-talaCtx.currentTime)*1000)+40);
+  talaNextBeatTime += 3;      // one second apart, whatever the tempo
+}
+function syncPlayBtn(){
+  const run = talaPlaying && !talaPaused;
+  $('#play').innerHTML = run ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="4.6" height="15" rx="1.4" fill="currentColor"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1.4" fill="currentColor"/></svg><span>Pause</span>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.8v14.4a1 1 0 0 0 1.52.85l11.5-7.2a1 1 0 0 0 0-1.7L9.02 3.95A1 1 0 0 0 7.5 4.8z" fill="currentColor"/></svg><span>Play</span>';
+  $('#play').setAttribute('aria-label', run ? 'Pause' : 'Play');
+  $('#fsPlay').innerHTML = run ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="4.6" height="15" rx="1.4" fill="currentColor"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1.4" fill="currentColor"/></svg><span>Pause</span>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.8v14.4a1 1 0 0 0 1.52.85l11.5-7.2a1 1 0 0 0 0-1.7L9.02 3.95A1 1 0 0 0 7.5 4.8z" fill="currentColor"/></svg><span>Play</span>';
+}
+function talaPlay(){
+  if(!talaCtx) talaCtx = getSharedAudioCtx();
+  if(talaCtx.state!=='running') talaCtx.resume().catch(()=>{});
+  talaRunId++;
+  if(!talaPlaying){ talaPlaying = true; talaBeatIdx = 0; talaShownIdx = 0; }
+  else { talaBeatIdx = talaShownIdx; }                       // carrying on after a pause: from the beat that was on screen
+  const fresh = !talaPaused ? true : false;
+  talaPaused = false;
+  if(talaTickSound==='manjira') talaEnsureManjiraLoaded(true);
+  talaNextBeatTime = talaCtx.currentTime + 0.05;
+  if(countIn && talaCountInDue){ talaCountInDue = false; talaCountInRoll(); }
+  talaScheduler();
+  talaSchedTimer = setInterval(talaScheduler, TALA_SCHED_CHECK_MS);
+  talaStartKeepalive();
+  wakeWanted = $('#wlBtn').getAttribute('aria-pressed')==='true'; wakeRequest();
+  syncPlayBtn(); tpSync();
+}
+function talaPause(){
+  if(!talaPlaying || talaPaused) return; talaPaused = true;
+  try{ talaVoicesCancel(); }catch(e){}
+  if(talaSchedTimer){ clearInterval(talaSchedTimer); talaSchedTimer = null; }
+  talaRunId++;
+  talaHandQ = []; talaHandLastD = 0; if(talaHandRaf){ cancelAnimationFrame(talaHandRaf); talaHandRaf = 0; }
+  talaUiQ = []; countShow(0);
+  talaStopKeepalive(); wakeWanted = false; wakeRelease();
+  syncPlayBtn(); tpSync();
+}
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden) return;
+  if(talaPlaying && !talaPaused && talaCtx && talaCtx.state!=='running') talaCtx.resume().catch(()=>{});
+  if(wakeWanted) wakeRequest();
+});
+['pointerdown','touchend'].forEach(ev=>document.addEventListener(ev, ()=>{ if(talaPlaying && !talaPaused && talaCtx && talaCtx.state!=='running') talaCtx.resume().catch(()=>{}); }, {capture:true, passive:true}));
+
+
+/* ---- full-screen hand: only the name, the angas, the hand and its gesture ---- */
+let fsAngaEls = [], fsIsOpen = false;
+const ANGA_WORD = {laghu:'Laghu', dhruta:'Dhrutam', anudhruta:'Anudhrutam'};
+function fsBuild(name){ $('#fsName').textContent = name; }
+function fsShow(beat){
+  fsAngaEls.forEach((e,i)=>e.classList.toggle('cur', !!beat && (talaType==='chapu' || i===beat.angaIdx)));
+  $('#fsGesture').textContent = beat ? (TALA_GESTURE_WORD[beat.gesture]||beat.gesture) : '';
+}
+function fsOpen(){
+  if(fsIsOpen) return; fsIsOpen = true;
+  $('#fsHandHost').appendChild($('#handMed')); $('#fsAngas').appendChild($('#strip')); $('#fs').classList.add('open');
+  try{ history.pushState({fs:1}, ''); }catch(e){}
+}
+function fsClose(fromPop){
+  if(!fsIsOpen) return; fsIsOpen = false;
+  $('#handSlot').appendChild($('#handMed')); $('#stripSlot').appendChild($('#strip')); $('#fs').classList.remove('open');
+  if(!fromPop && history.state && history.state.fs){ try{ history.back(); }catch(e){} }
+}
+window.addEventListener('popstate', ()=>{ if(fsIsOpen) fsClose(true); });
+// Stop: silences everything, goes back to the first beat and to the normal page
+function talaStop(){
+  if(talaPlaying && !talaPaused) talaPause();
+  talaPlaying = false; talaPaused = false; talaBeatIdx = 0; talaShownIdx = 0; talaCountInDue = true;
+  talaHandReset(); clearBeat('Tap Play to begin'); syncPlayBtn(); tpSync(); fsClose();
+}
+/* ---- the screen ---- */
+function buildStrip(beats){
+  const host = $('#strip'); host.innerHTML = ''; strip = {boxes:[], angas:[], beats};
+  const groups = [];
+  beats.forEach(st=>{
+    const gi = talaType==='chapu' ? 0 : st.angaIdx;
+    const g = groups[gi] || (groups[gi] = {anga:st.anga, beatNos:[], gestures:{}});
+    if(!g.beatNos.includes(st.beatNo)){ g.beatNos.push(st.beatNo); g.gestures[st.beatNo] = st.gesture; }
+  });
+  const word = {laghu:'Laghu', dhruta:'Dhrutam', anudhruta:'Anudhrutam', chapu:''};
+  groups.forEach((g, gi)=>{
+    const a = document.createElement('div'); a.className = 'anga';
+    const h = document.createElement('div'); h.className = 'ah';
+    if(g.anga==='chapu'){ h.textContent = talaNameForState({type:'chapu', chapuPreset:talaChapuPreset}); }
+    else h.innerHTML = '<b>'+TALA_ANGA_SYMBOL[g.anga]+'</b><span>'+word[g.anga]+'</span>';
+    const row = document.createElement('div'); row.className = 'boxes';
+    g.beatNos.forEach(n=>{
+      const b = document.createElement('div'); b.className = 'bx';
+      b.innerHTML = '<b>'+(n+1)+'</b><i>'+(TALA_GESTURE_SHORT[g.gestures[n]]||'')+'</i>';
+      row.appendChild(b); strip.boxes[n] = b;
+    });
+    a.appendChild(h); a.appendChild(row); host.appendChild(a); strip.angas[gi] = a;
+  });
+}
+function applyTala(p){
+  talaType = p.type; talaChapuPreset = p.chapuPreset; talaJaati = p.jaati; talaKalai = p.kalai; talaNadai = p.nadai;
+  talaDwiNadai = p.dwiNadai; talaMukhi = p.mukhi; talaAngas = p.angas; talaTickSound = p.tick;
+}
+function seg(id, attr, val){ $$(id+' button').forEach(b=>b.setAttribute('aria-pressed', b.dataset[attr]===val ? 'true' : 'false')); }
+function init(){
+  let p;
+  try{ p = parseLink(); applyTala(p); if(!talaCurrentBeats().length) throw new Error('empty'); }
+  catch(e){ $('#err').hidden = false; return; }
+  $('#player').hidden = false;
+  document.title = p.name+' \u00b7 Tala practice';
+  $('#tName').textContent = p.name;
+  const nm = talaNameForState(p), sym = p.type==='chapu' ? '' : talaAngaSymbolString(p.angas.map(a=>a.type));
+  $('#tSub').textContent = [nm!==p.name ? nm : '', sym, 'shared by Varun'].filter(Boolean).join(' \u00b7 ');
+  buildStrip(talaCurrentBeats()); fsBuild(p.name);
+  setBpm(p.bpm);
+  // hand
+  talaHandBuild($('#talaHandCanvas')); talaHandEnsure(talaCurrentBeats());
+  // sound
+  seg('#soundSeg','s',p.tick);
+  if(p.tick==='manjira') talaEnsureManjiraLoaded(true);
+  $$('#soundSeg button').forEach(b=>b.addEventListener('click', ()=>{
+    talaTickSound = b.dataset.s; seg('#soundSeg','s',talaTickSound);
+    if(talaTickSound==='manjira') talaEnsureManjiraLoaded(true);
+  }));
+  // tanpura
+  const sel = $('#tpSa'); SA_LIST.forEach(s=>{ const o = document.createElement('option'); o.value = s; o.textContent = 'Sa '+(SA_LABEL[s]||s); sel.appendChild(o); });
+  tpOn = p.tp; tpSa = p.sa; tpTu = p.tu; sel.value = tpSa; seg('#tpTuneSeg','t',tpTu);
+  $('#tpBtn').setAttribute('aria-pressed', tpOn ? 'true' : 'false');
+  $('#tpBtn').addEventListener('click', ()=>{ tpOn = !tpOn; $('#tpBtn').setAttribute('aria-pressed', tpOn ? 'true' : 'false'); if(tpOn) tpLoad(tpSa, tpTu); tpSync(); });
+  sel.addEventListener('change', ()=>{ tpSa = sel.value; tpLoad(tpSa, tpTu); tpSync(); });
+  $$('#tpTuneSeg button').forEach(b=>b.addEventListener('click', ()=>{ tpTu = b.dataset.t; seg('#tpTuneSeg','t',tpTu); tpLoad(tpSa, tpTu); tpSync(); }));
+  if(tpOn) tpLoad(tpSa, tpTu);
+  $('#tpVol').addEventListener('input', ()=>tpApplyVol(false));
+  // tempo
+  $('#talaTempo').addEventListener('input', ()=>setBpm($('#talaTempo').value));
+  const nudge = d=>setBpm((+$('#talaTempo').value)+d);
+  $('#bpmMinus').addEventListener('click', ()=>nudge(-1)); $('#bpmPlus').addEventListener('click', ()=>nudge(1));
+  const inp = $('#bpmIn');
+  inp.addEventListener('change', ()=>{ if(inp.value!=='') setBpm(inp.value); inp.value = $('#talaTempo').value; });
+  inp.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); inp.blur(); } });
+  inp.addEventListener('blur', ()=>{ inp.value = $('#talaTempo').value; });
+  let taps = [];
+  $('#tap').addEventListener('click', ()=>{
+    const now = performance.now();
+    if(taps.length && now-taps[taps.length-1] > 2000) taps = [];
+    taps.push(now); if(taps.length>4) taps.shift();
+    if(taps.length>=2) setBpm(60000 / ((taps[taps.length-1]-taps[0])/(taps.length-1)));
+  });
+  // switches
+  $('#ciBtn').addEventListener('click', ()=>{ countIn = !countIn; $('#ciBtn').setAttribute('aria-pressed', countIn ? 'true' : 'false'); });
+  $('#wlBtn').addEventListener('click', ()=>{ const on = $('#wlBtn').getAttribute('aria-pressed')!=='true'; $('#wlBtn').setAttribute('aria-pressed', on ? 'true' : 'false'); if(talaPlaying && !talaPaused){ wakeWanted = on; if(on) wakeRequest(); else wakeRelease(); } });
+  // full screen
+  $('#handMed').addEventListener('click', fsOpen); $('#handMed').addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); fsOpen(); } });
+  $('#fsClose').addEventListener('click', ()=>fsClose()); $('#fsStop').addEventListener('click', talaStop);
+  $('#fsPlay').addEventListener('click', ()=>{ if(!talaPlaying || talaPaused) talaPlay(); else talaPause(); });
+  // play
+  syncPlayBtn();
+  $('#play').addEventListener('click', ()=>{ if(!talaPlaying || talaPaused) talaPlay(); else talaPause(); });
+}
+init();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* Sliders and touch: a finger that lands on a slider while scrolling the page must not move it, not even for a moment.
+   The browser jumps the value the instant a finger touches the track, before it knows it is a scroll.
+   That jump is undone in the same instant (before the screen is redrawn), and the value changes only when the finger
+   drags sideways (about 10 px) or taps and lifts. */
+(function(){
+  let g = null;
+  const isRange = t => t && t.tagName==='INPUT' && t.type==='range';
+  const fire = (el, names) => names.forEach(n=>el.dispatchEvent(new Event(n, {bubbles:true})));
+  // the value under a finger: the track runs between the centres of the thumb at both ends
+  function valueAt(el, x){
+    const r = el.getBoundingClientRect(), min = +el.min || 0, max = el.max==='' ? 100 : +el.max, step = +el.step || 1, half = 8;   // this page's thumb is 16 px
+    const f = Math.max(0, Math.min(1, (x - r.left - half) / Math.max(1, r.width - 2*half)));
+    let v = min + Math.round(f*(max-min)/step)*step;
+    return String(Math.max(min, Math.min(max, v)));
+  }
+  document.addEventListener('pointerdown', e=>{
+    if(e.pointerType==='mouse' || !isRange(e.target)) return;
+    g = {el:e.target, id:e.pointerId, x:e.clientX, y:e.clientY, v:e.target.value, drag:false, lastX:e.clientX};
+  }, true);
+  document.addEventListener('pointermove', e=>{
+    if(!g || e.pointerId!==g.id) return;
+    g.lastX = e.clientX;
+    if(g.drag) return;
+    if(Math.abs(e.clientX-g.x) > 10 && Math.abs(e.clientX-g.x) > Math.abs(e.clientY-g.y)){
+      g.drag = true; g.el.value = valueAt(g.el, e.clientX); fire(g.el, ['input']);   // a real drag: follow the finger from here
+    }
+  }, true);
+  ['input','change'].forEach(n=>document.addEventListener(n, e=>{
+    if(g && !g.drag && e.target===g.el && e.isTrusted){ e.stopImmediatePropagation(); g.el.value = g.v; }   // undone at once: no frame shows it moved
+  }, true));
+  document.addEventListener('pointerup', e=>{
+    if(!g || e.pointerId!==g.id) return;
+    const t = g; g = null;
+    if(!t.drag && Math.abs(e.clientX-t.x) < 10 && Math.abs(e.clientY-t.y) < 10){   // a tap: set the value now
+      t.el.value = valueAt(t.el, e.clientX); fire(t.el, ['input','change']);
+    }
+  }, true);
+  document.addEventListener('pointercancel', e=>{
+    if(!g || e.pointerId!==g.id) return;
+    const t = g; g = null;
+    if(!t.drag) t.el.value = t.v;   // the browser took the touch for scrolling: the slider stays as it was
+  }, true);
+})();
+
+</script>
+</body></html>

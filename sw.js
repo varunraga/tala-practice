@@ -5,9 +5,10 @@ self.addEventListener('activate', e=>{ e.waitUntil(caches.keys().then(ks=>Promis
 self.addEventListener('fetch', e=>{
   const r = e.request, u = new URL(r.url);
   if(r.method!=='GET' || u.origin!==location.origin) return;
-  if(r.mode==='navigate' || u.pathname.endsWith('/tala.html')){
+  if(r.mode==='navigate' || /\.html$/.test(u.pathname)){
     // the page: the newest when online, the kept copy when not
-    e.respondWith(fetch(r).then(res=>{ const c = res.clone(); caches.open(CACHE).then(k=>k.put('tala.html', c)); return res; }).catch(()=>caches.match('tala.html', {ignoreSearch:true})));
+    // each ready-made tala has its own page, so the kept copy is stored under that page's own address
+    e.respondWith(fetch(r).then(res=>{ if(res.ok){ const c = res.clone(); caches.open(CACHE).then(k=>k.put(u.pathname, c)); } return res; }).catch(()=>caches.open(CACHE).then(k=>k.match(u.pathname)).then(m=>m || caches.match('tala.html', {ignoreSearch:true}))));
     return;
   }
   // pictures and sounds never change under the same name: kept copy first
