@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Triputa (Chatushra jaati) tala practice on a round hand picture">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Build: 2027-01-01b -->
+<!-- Build: 2027-01-01c -->
 <style>
 :root{--bg:#FBF3E0;--ink:#3A2A1A;--mut:#7a6650;--line:#e4d3ae;--acc:#C8780A;--accd:#9A5B05;--on:#F2A900;--card:#fff;--hand-bg:#F5DDA6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -279,7 +279,7 @@ function talaAngaCount(angaObj){
   return base * (kalai===2?2:1) * nadaiMult;
 }
 /* ---- from the app, lines 5159-5164 ---- */
-const TALA_SPEEDUP_MULTIPLIER = 3; // Khanda/Mishra Chapu (10/14 aksharas) pack noticeably more aksharas
+const TALA_SPEEDUP_MULTIPLIER = 4; // the strikes of a nadai, Dwi Nadai, Mukhi or chapu tala are counted in quarter beats, so one BPM is one speed in every tala
 // into the same span than a typical Suladi tala, so the same BPM value would otherwise make them feel
 // noticeably slower — this brings the felt pace back in line. Tishra/Khanda/Mishra Nadai (single-nadai
 // mode) use raw (non-normalized) akshara multipliers with this same speedup, so one akshara takes the
@@ -866,7 +866,14 @@ function parseShortLink(raw){
   const sa = cleanSa(f[i+1]);
   return Object.assign({}, base, {bpm: cleanBpm(f[i]), tick: f[i+3]==='m' ? 'manjira' : 'classic', tp: !!sa, sa: sa||'C', tu: f[i+2]==='ma' ? 'ma' : 'pa'});
 }
-function parseLink(){
+// Links made before version 3 (adi.html?2#80 or no number) counted the tempo of a nadai, Dwi Nadai, Mukhi or chapu tala differently (80 sounded like 60). They keep their sound: the number is turned into today's.
+const LINK_V = +((location.search||'').replace(/^\?/, '').match(/^\d{1,3}$/)||[0])[0];
+function todaysTempo(p){
+  if(LINK_V<3 && (p.type==='chapu' || p.dwiNadai || (p.mukhi && p.mukhi!=='off') || (p.nadai && p.nadai!=='normal'))) p.bpm = Math.max(BPM_MIN, Math.round(p.bpm*0.75));
+  return p;
+}
+function parseLink(){ const given = /^(tala=|x,|\d)/.test((location.hash||'').replace(/^#/, '')), p = parseLinkRaw(); return given ? todaysTempo(p) : p; }
+function parseLinkRaw(){
   const h = (location.hash||'').replace(/^#/, '');
   if(/^tala=/.test(h)) return parseOldLink();
   if(!/^[A-Za-z0-9,%+._-]{0,400}$/.test(h)) throw new Error('bad link');
