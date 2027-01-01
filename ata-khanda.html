@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ata (Khanda jaati) tala practice on a round hand picture">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Build: 2027-01-01a -->
+<!-- Build: 2027-01-01b -->
 <style>
 :root{--bg:#FBF3E0;--ink:#3A2A1A;--mut:#7a6650;--line:#e4d3ae;--acc:#C8780A;--accd:#9A5B05;--on:#F2A900;--card:#fff;--hand-bg:#F5DDA6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -181,10 +181,10 @@ function talaLaghuBeats(jaati){
 function talaFullBeatSequence(angas, jaati){
   const beats = [];
   let bn = 0;   // real beat number: the strikes that show one beat's 3 / 5 / 7 aksharas all share it
-  const AK = { normal:4, tishra:3, khanda:5, mishra:7 };   // aksharas in one beat of each nadai
+  const AK = { normal:4, tishra:3, khanda:5, mishra:7, viloma:7 };   // aksharas in one beat of each nadai
   const TALA_MUKHI_NADAI = { trimukhi:'tishra', panchamukhi:'khanda', saptamukhi:'mishra' };
-  const splitsTableMatched = { normal:[4], tishra:[2,4], khanda:[4,2,4], mishra:[2,4,4,4] };
-  const splitsTableCompressed = { tishra:[2,4], khanda:[4,2,4], mishra:[2,4,4,4] }; // no 'normal' entry — stays unsplit
+  const splitsTableMatched = { normal:[4], tishra:[2,4], khanda:[4,2,4], mishra:[2,4,4,4], viloma:[4,4,2,4] };   // mishra = 3+2+2, viloma = 2+2+3, as in the two chapu talas
+  const splitsTableCompressed = { tishra:[2,4], khanda:[4,2,4], mishra:[2,4,4,4], viloma:[4,4,2,4] }; // no 'normal' entry — stays unsplit
   angas.forEach((angaObj, angaIdx)=>{
     const anga = angaObj.type;
     const angaKalai = angaObj.kalai || 1;
@@ -270,7 +270,7 @@ function talaAngaAkList(){   // aksharas in each anga of the cycle, counted from
 
 let talaAngas = [], talaJaati = 'chatushra', talaKalai = 1, talaNadai = 'normal', talaDwiNadai = false, talaMukhi = 'off', talaType = 'suladi', talaChapuPreset = 'khanda', talaPlaying = false, talaTimer = null, talaBeatIdx = 0, talaCtx = null;
 
-const TALA_NADAI_AKSHARA_COUNT = { tishra:3, khanda:5, mishra:7 }; // classical akshara (time-value) count per beat, for the displayed total only — matches TALA_JAATI_COUNTS' same values. 'normal' isn't listed here since it's a flat 4 regardless of Nadai/Dwi Nadai (handled directly below). Does not feed into actual playback/hand-animation timing in any way — that stays driven entirely by talaFullBeatSequence/splitsTable, unchanged.
+const TALA_NADAI_AKSHARA_COUNT = { tishra:3, khanda:5, mishra:7, viloma:7 }; // classical akshara (time-value) count per beat, for the displayed total only — matches TALA_JAATI_COUNTS' same values. 'normal' isn't listed here since it's a flat 4 regardless of Nadai/Dwi Nadai (handled directly below). Does not feed into actual playback/hand-animation timing in any way — that stays driven entirely by talaFullBeatSequence/splitsTable, unchanged.
 function talaAngaCount(angaObj){
   const type = angaObj.type, kalai = angaObj.kalai||1, nadai = angaObj.nadai||'normal';
   const base = type==='laghu' ? TALA_JAATI_COUNTS[talaJaati] : (type==='dhruta' ? 2 : 1);
@@ -814,7 +814,7 @@ function talaStopKeepalive(){
 const TALA_GESTURE_WORD = {clap:'Clap', wave:'Wave', little:'Little finger', ring:'Ring finger', middle:'Middle finger', index:'Index finger', thumb:'Thumb'};
 const TALA_GESTURE_SHORT = {clap:'Clap', wave:'Wave', little:'Little', ring:'Ring', middle:'Middle', index:'Index', thumb:'Thumb'};
 const TALA_OK = {type:['suladi','chapu'], chapu:['khanda','mishra','viloma'], jaati:['tishra','chatushra','khanda','mishra','sankeerna'],
-  nadai:['normal','tishra','khanda','mishra','sankeerna'], mukhi:['off','trimukhi','panchamukhi','saptamukhi'], anga:['laghu','dhruta','anudhruta']};
+  nadai:['normal','tishra','khanda','mishra','viloma','sankeerna'], mukhi:['off','trimukhi','panchamukhi','saptamukhi'], anga:['laghu','dhruta','anudhruta']};
 const SA_LIST = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const SA_LABEL = {'C#':'C\u266F','D#':'D\u266F','F#':'F\u266F','G#':'G\u266F','A#':'A\u266F'};
 const BPM_MIN = 30, BPM_MAX = 400, CLICK_VOL = 0.6;
@@ -839,7 +839,7 @@ function parseOldLink(){
     tick: d.s==='manjira' ? 'manjira' : 'classic',
     tp: d.p===1, sa: pick(d.sa, SA_LIST, 'C'), tu: d.u==='ma' ? 'ma' : 'pa'};
 }
-const K_JAATI = {t:'tishra', c:'chatushra', k:'khanda', m:'mishra', s:'sankeerna'}, K_NADAI = {n:'normal', t:'tishra', k:'khanda', m:'mishra', s:'sankeerna'},
+const K_JAATI = {t:'tishra', c:'chatushra', k:'khanda', m:'mishra', s:'sankeerna'}, K_NADAI = {n:'normal', t:'tishra', k:'khanda', m:'mishra', s:'sankeerna', v:'viloma'},
   K_MUKHI = {o:'off', t:'trimukhi', p:'panchamukhi', s:'saptamukhi'}, K_ANGA = {l:'laghu', d:'dhruta', u:'anudhruta'}, K_CHAPU = {k:'khanda', m:'mishra', v:'viloma'};
 const cleanSa = s=>{ s = String(s||'').replace(/^([A-G])s$/, '$1#'); return SA_LIST.includes(s) ? s : ''; };
 const cleanBpm = v=>{ const b = Math.round(+v); return isFinite(b) && b>0 ? Math.max(BPM_MIN, Math.min(BPM_MAX, b)) : 80; };
@@ -894,7 +894,7 @@ function talaNameForState(cur){
 /* ---- tempo (same rule as the app: the slider is the BPM; some talas pack more aksharas into a beat) ---- */
 function talaTempoMs(){
   const base = 60000 / (+$('#talaTempo').value);
-  const needsSpeedup = talaType==='chapu' || talaDwiNadai || talaMukhi!=='off' || talaNadai==='tishra' || talaNadai==='khanda' || talaNadai==='mishra';
+  const needsSpeedup = talaType==='chapu' || talaDwiNadai || talaMukhi!=='off' || talaNadai==='tishra' || talaNadai==='khanda' || talaNadai==='mishra' || talaNadai==='viloma';
   return needsSpeedup ? base/TALA_SPEEDUP_MULTIPLIER : base;
 }
 function setBpm(v){
